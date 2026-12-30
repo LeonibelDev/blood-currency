@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API reference — currency for Blood</title>
+<meta name="description" content="Exhaustive API reference for the currency Blood package: Currency struct, from_country, all_from_country, from_code, from_numeric, countries and all.">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://leonibeldev.github.io/blood-currency/api.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="currency · Blood package">
+<meta property="og:title" content="API reference — currency for Blood">
+<meta property="og:description" content="Exhaustive API reference for the currency Blood package: Currency struct, from_country, all_from_country, from_code, from_numeric, countries and all.">
+<meta property="og:url" content="https://leonibeldev.github.io/blood-currency/api.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="currency home">
+      <span class="brand-mark" aria-hidden="true">¤</span>
+      <span class="brand-name">currency</span>
+      <span class="ver">v0.1.1</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      menu
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Site"><a href="index.html">overview</a><a href="guide.html">guide</a><a href="api.html" aria-current="page">api</a><a href="data.html">data</a><a href="blood-reference.html">blood docs</a><a class="nav-github" href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">currency</a><span class="sep">/</span><span>api reference</span></nav>
+    <h1>API reference</h1>
+    <p class="lead">Exhaustive reference for every public type and function in the <code>currency</code> package, including input rules, result matrices, optional fields and complexity notes.</p>
+    <div class="page-meta"><span class="tag tag-red">v0.1.1</span><span class="tag">6 functions</span><span class="tag">1 struct</span><span class="tag">178 currencies</span></div>
+  </div>
+</section>
+<div class="docs-layout">
+<aside class="sidebar" aria-label="Documentation navigation"><div class="side-group"><p class="side-title">docs</p><a href="guide.html">guide</a><a href="api.html" aria-current="page">api reference</a><a href="data.html">data &amp; provenance</a><a href="blood-reference.html">official blood docs</a></div><details class="side-group side-details" open><summary class="side-title">on this page</summary><a href="#namespace">namespace</a><a href="#currency">Currency struct</a><a href="#from-country">from_country</a><a href="#all-from-country">all_from_country</a><a href="#from-code">from_code</a><a href="#from-numeric">from_numeric</a><a href="#countries">countries</a><a href="#all">all</a><a href="#input-rules">input rules</a><a href="#results">result matrix</a><a href="#metadata">metadata examples</a><a href="#optional">optional fields</a><a href="#allocation">complexity &amp; allocation</a></details></aside>
+<article class="prose">
+
+<h2 id="namespace">namespace</h2>
+<p>All public items live in the <code>currency</code> namespace of the package named <code>currency</code>. Add the dependency once (see the <a class="text-link" href="guide.html#install">guide</a>); no per-file import is required.</p>
+<div class="code-panel"><div class="code-head"><span class="file">terminal</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code>blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code></pre></div>
+<p>The package manifest declares no host capabilities and no dependencies:</p>
+<div class="code-panel"><div class="code-head"><span class="file">package.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">Package {
+    name: &quot;currency&quot;
+    version: &quot;0.1.1&quot;
+    src: &quot;.&quot;
+    caps: []
+}</code></pre></div>
+
+<h2 id="currency">Currency struct</h2>
+<div class="sig"><span class="kw">@derive</span>(Eq, Hash, Show)
+<span class="kw">pub struct</span> <span class="nm">Currency</span> {
+    <span class="kw">pub</span> code: <span class="ty">str</span>
+    <span class="kw">pub</span> numeric: <span class="ty">u16</span>
+    <span class="kw">pub</span> minor_units: <span class="ty">Option&lt;u8&gt;</span>
+    <span class="kw">pub</span> name: <span class="ty">str</span>
+    <span class="kw">pub</span> symbol: <span class="ty">Option&lt;str&gt;</span>
+}</div>
+<div class="table-wrap"><table><thead><tr><th>field</th><th>type</th><th>meaning</th><th>example</th></tr></thead><tbody><tr><td><code>code</code></td><td><code>str</code></td><td>Uppercase three-letter ISO 4217 alphabetic code.</td><td><code>"EUR"</code></td></tr><tr><td><code>numeric</code></td><td><code>u16</code></td><td>ISO 4217 numeric code without zero padding.</td><td><code>978u16</code></td></tr><tr><td><code>minor_units</code></td><td><code>Option&lt;u8&gt;</code></td><td>Decimal digits after the separator (<code>0</code>–<code>4</code>); <code>.None</code> when ISO 4217 says N.A.</td><td><code>.Some(2u8)</code></td></tr><tr><td><code>name</code></td><td><code>str</code></td><td>English display name from CLDR 49; ISO name fallback for <code>XAD</code>.</td><td><code>"Euro"</code></td></tr><tr><td><code>symbol</code></td><td><code>Option&lt;str&gt;</code></td><td>CLDR English symbol, or <code>.None</code> when CLDR defines no symbol.</td><td><code>.Some("€")</code></td></tr></tbody></table></div>
+<p>Values returned by lookup functions own their strings (cloned from static table rows), so callers can store them, compare them with <code>==</code>, hash them, or include them in <code>Set</code>/<code>Map</code> keys. Derives are <code>Eq</code>, <code>Hash</code> and <code>Show</code>; <code>Currency</code> is not <code>Copy</code>.</p>
+
+<h2 id="from-country">from_country</h2>
+<div class="sig"><span class="kw">pub fn</span> <span class="nm">from_country</span>(country: <span class="ty">str</span>) -&gt; <span class="ty">Option&lt;Currency&gt;</span></div>
+<p>Looks up the primary currency for a territory code using a sorted region table and binary search.</p>
+<ul>
+  <li><strong>Input:</strong> exactly two ASCII letters, case-insensitive. No whitespace trimming or locale parsing.</li>
+  <li><strong>Returns:</strong> <code>.Some(Currency)</code> for one of 255 mapped regions, otherwise <code>.None</code>.</li>
+  <li><strong>Primary policy:</strong> national currency for the seven dual-tender territories; <code>LSL</code> for <code>LS</code> even though CLDR orders <code>ZAR</code> first.</li>
+  <li><strong>Missing:</strong> unknown codes, malformed input, and CLDR regions without active tender (<code>AQ</code>, <code>ZZ</code>, and others listed in <a class="text-link" href="data.html#territories">data</a>) return <code>.None</code>.</li>
+</ul>
+<div class="code-panel"><div class="code-head"><span class="file">from_country.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let assert .Some(es) = currency.from_country(&quot;ES&quot;)
+assert es.code == &quot;EUR&quot;
+assert es.name == &quot;Euro&quot;
+assert es.symbol == .Some(&quot;€&quot;)
+assert es.minor_units == .Some(2u8)
+
+assert currency.from_country(&quot;es&quot;) == currency.from_country(&quot;ES&quot;)
+assert currency.from_country(&quot;AQ&quot;).is_none()
+assert currency.from_country(&quot;UK&quot;).is_none()</code></pre></div>
+
+<h2 id="all-from-country">all_from_country</h2>
+<div class="sig"><span class="kw">pub fn</span> <span class="nm">all_from_country</span>(country: <span class="ty">str</span>) -&gt; <span class="ty">Vec&lt;Currency&gt;</span></div>
+<p>Returns every legal-tender currency for a territory, primary first, followed by any additional tender entries.</p>
+<ul>
+  <li><strong>Single-currency territory:</strong> one-element vector.</li>
+  <li><strong>Dual-tender territory:</strong> two elements: primary then additional.</li>
+  <li><strong>Unknown, malformed or no-tender region:</strong> empty vector.</li>
+  <li><strong>Ordering:</strong> stable and deterministic — <code>[primary, additional…]</code>. No sorting of the returned currencies is needed.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>territory</th><th>from_country</th><th>all_from_country</th></tr></thead><tbody><tr><td><code>BT</code></td><td><code>BTN</code></td><td><code>[BTN, INR]</code></td></tr><tr><td><code>HT</code></td><td><code>HTG</code></td><td><code>[HTG, USD]</code></td></tr><tr><td><code>LS</code></td><td><code>LSL</code></td><td><code>[LSL, ZAR]</code></td></tr><tr><td><code>NA</code></td><td><code>NAD</code></td><td><code>[NAD, ZAR]</code></td></tr><tr><td><code>PA</code></td><td><code>PAB</code></td><td><code>[PAB, USD]</code></td></tr><tr><td><code>PS</code></td><td><code>ILS</code></td><td><code>[ILS, JOD]</code></td></tr><tr><td><code>ZW</code></td><td><code>ZWG</code></td><td><code>[ZWG, USD]</code></td></tr></tbody></table></div>
+<div class="code-panel"><div class="code-head"><span class="file">all_from_country.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let all = currency.all_from_country(&quot;LS&quot;)
+assert all.len() == 2u64
+assert all[0].code == &quot;LSL&quot;
+assert all[1].code == &quot;ZAR&quot;
+
+assert currency.all_from_country(&quot;JP&quot;).len() == 1u64
+assert currency.all_from_country(&quot;AQ&quot;).is_empty()
+assert currency.all_from_country(&quot;xx&quot;).is_empty()</code></pre></div>
+
+<h2 id="from-code">from_code</h2>
+<div class="sig"><span class="kw">pub fn</span> <span class="nm">from_code</span>(code: <span class="ty">str</span>) -&gt; <span class="ty">Option&lt;Currency&gt;</span></div>
+<p>Looks up a current ISO 4217 currency by its three-letter alphabetic code, using binary search over the sorted 178-row table.</p>
+<ul>
+  <li><strong>Input:</strong> exactly three ASCII letters, case-insensitive. <code>"jpy"</code> and <code>"JPY"</code> are equivalent.</li>
+  <li><strong>Returns:</strong> <code>.Some(Currency)</code> for any of the 178 current ISO 4217 codes, including funds, metals, testing codes and <code>XXX</code>.</li>
+  <li><strong>Missing:</strong> unknown codes, withdrawn codes (for example <code>ZWL</code>), malformed input and non-ASCII bytes return <code>.None</code>.</li>
+</ul>
+<div class="code-panel"><div class="code-head"><span class="file">from_code.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let assert .Some(jpy) = currency.from_code(&quot;jpy&quot;)
+assert jpy.code == &quot;JPY&quot;
+assert jpy.numeric == 392u16
+assert jpy.minor_units == .Some(0u8)
+assert jpy.symbol == .Some(&quot;¥&quot;)
+
+assert currency.from_code(&quot;ZWL&quot;).is_none() // withdrawn
+assert currency.from_code(&quot;EU&quot;).is_none()  // wrong length
+assert currency.from_code(&quot;EUR &quot;).is_none()
+assert currency.from_code(&quot;ABC&quot;).is_none()</code></pre></div>
+
+<h2 id="from-numeric">from_numeric</h2>
+<div class="sig"><span class="kw">pub fn</span> <span class="nm">from_numeric</span>(numeric: <span class="ty">u16</span>) -&gt; <span class="ty">Option&lt;Currency&gt;</span></div>
+<p>Looks up a current ISO 4217 currency by its numeric code. The implementation is a linear scan over the 178 currency rows; no numeric index is kept.</p>
+<ul>
+  <li><strong>Input:</strong> the numeric code as an integer without leading-zero semantics: <code>8u16</code> matches <code>ALL</code>, whose ISO string is <code>"008"</code>.</li>
+  <li><strong>Returns:</strong> <code>.Some(Currency)</code> when a current row has that numeric code, otherwise <code>.None</code>.</li>
+</ul>
+<div class="code-panel"><div class="code-head"><span class="file">from_numeric.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let assert .Some(eur) = currency.from_numeric(978u16)
+assert eur.code == &quot;EUR&quot;
+
+let assert .Some(all) = currency.from_numeric(8u16)
+assert all.code == &quot;ALL&quot;
+
+assert currency.from_numeric(0u16).is_none()
+assert currency.from_numeric(1000u16).is_none()</code></pre></div>
+
+<h2 id="countries">countries</h2>
+<div class="sig"><span class="kw">pub fn</span> <span class="nm">countries</span>(code: <span class="ty">str</span>) -&gt; <span class="ty">Vec&lt;str&gt;</span></div>
+<p>Returns the territory codes that use a currency as primary or additional legal tender, sorted in ascending ASCII order.</p>
+<ul>
+  <li><strong>Input:</strong> ISO 4217 alphabetic code, exactly three ASCII letters, case-insensitive. Unknown or malformed codes return an empty vector.</li>
+  <li><strong>Includes both primary and additional usage:</strong> <code>ZAR</code> lists <code>LS</code>, <code>NA</code> and <code>ZA</code>; <code>USD</code> includes <code>HT</code>, <code>PA</code>, <code>SV</code> and <code>ZW</code>.</li>
+  <li><strong>Non-territorial currencies</strong> (metals, funds, testing codes) have no territories and return an empty vector.</li>
+</ul>
+<div class="code-panel"><div class="code-head"><span class="file">countries.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let eur = currency.countries(&quot;EUR&quot;)
+assert eur.len() == 40u64
+assert eur[0] == &quot;AD&quot;
+assert eur.contains(&quot;ES&quot;)
+assert eur.contains(&quot;EU&quot;)
+assert eur.contains(&quot;XK&quot;)
+
+let gbp = currency.countries(&quot;GBP&quot;)
+assert gbp.len() == 6u64
+assert gbp[0] == &quot;GB&quot;
+assert gbp[5] == &quot;TA&quot;
+
+let zar = currency.countries(&quot;ZAR&quot;)
+assert zar.len() == 3u64
+assert zar[0] == &quot;LS&quot;
+assert zar[2] == &quot;ZA&quot;
+
+let lsl = currency.countries(&quot;LSL&quot;)
+assert lsl.len() == 1u64
+assert lsl[0] == &quot;LS&quot;
+assert currency.countries(&quot;XAU&quot;).is_empty()
+assert currency.countries(&quot;ABC&quot;).is_empty()</code></pre></div>
+
+<h2 id="all">all</h2>
+<div class="sig"><span class="kw">pub fn</span> <span class="nm">all</span>() -&gt; <span class="ty">Vec&lt;Currency&gt;</span></div>
+<p>Returns every current ISO 4217 currency, sorted by alphabetic code. The table has 178 rows and starts at <code>AED</code>, ending at <code>ZWG</code>.</p>
+<div class="code-panel"><div class="code-head"><span class="file">all.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let currencies = currency.all()
+assert currencies.len() == 178u64
+assert currencies[0].code == &quot;AED&quot;
+assert currencies[currencies.len() - 1u64].code == &quot;ZWG&quot;
+
+for i in 1u64..currencies.len() {
+    assert currencies[i - 1u64].code &amp;lt; currencies[i].code
+}</code></pre></div>
+
+<h2 id="input-rules">input rules</h2>
+<div class="table-wrap"><table aria-label="Metadata examples"><thead><tr><th>code</th><th>numeric</th><th>minor_units</th><th>name</th><th>symbol</th></tr></thead><tbody><tr><td><code>EUR</code></td><td><code>978</code></td><td><code>.Some(2u8)</code></td><td>Euro</td><td><code>.Some("€")</code></td></tr><tr><td><code>JPY</code></td><td><code>392</code></td><td><code>.Some(0u8)</code></td><td>Japanese Yen</td><td><code>.Some("¥")</code></td></tr><tr><td><code>BHD</code></td><td><code>48</code></td><td><code>.Some(3u8)</code></td><td>Bahraini Dinar</td><td><code>.Some("BHD")</code></td></tr><tr><td><code>CLF</code></td><td><code>990</code></td><td><code>.Some(4u8)</code></td><td>Chilean Unit of Account (UF)</td><td><code>.None</code></td></tr><tr><td><code>XAU</code></td><td><code>959</code></td><td><code>.None</code></td><td>Gold</td><td><code>.None</code></td></tr><tr><td><code>XAD</code></td><td><code>396</code></td><td><code>.Some(2u8)</code></td><td>Arab Accounting Dinar</td><td><code>.None</code></td></tr><tr><td><code>XXX</code></td><td><code>999</code></td><td><code>.None</code></td><td>Unknown Currency</td><td><code>.Some("¤")</code></td></tr></tbody></table></div>
+<p>Input handling is shared by all string lookups:</p>
+<ul>
+  <li><strong>Exact length:</strong> 2 bytes for <code>from_country</code>/<code>all_from_country</code>, 3 bytes for <code>from_code</code>/<code>countries</code>. Any other byte length returns <code>.None</code>/<code>[]</code> before table lookup.</li>
+  <li><strong>ASCII only:</strong> every byte must be <code>&lt; 128</code>. Multibyte UTF-8 input is rejected.</li>
+  <li><strong>Case folding:</strong> only ASCII uppercase folding is applied. No Unicode case mapping, trimming, dash normalization or locale rules.</li>
+  <li><strong>No partial matches:</strong> digits, spaces and punctuation never match a table entry; they simply produce the missing result.</li>
+</ul>
+
+<h2 id="results">result matrix</h2>
+<div class="table-wrap"><table><thead><tr><th>call</th><th>result</th></tr></thead><tbody><tr><td><code>from_country("ES")</code></td><td><code>.Some(EUR)</code> — Euro</td></tr><tr><td><code>from_country("es")</code></td><td><code>.Some(EUR)</code> — ASCII case folds</td></tr><tr><td><code>from_country("LS")</code></td><td><code>.Some(LSL)</code> — national primary</td></tr><tr><td><code>from_country("AQ")</code></td><td><code>.None</code> — no active tender</td></tr><tr><td><code>from_country("UK")</code></td><td><code>.None</code> — use <code>GB</code></td></tr><tr><td><code>from_country("ESP")</code></td><td><code>.None</code> — wrong length</td></tr><tr><td><code>all_from_country("LS")</code></td><td><code>[LSL, ZAR]</code></td></tr><tr><td><code>all_from_country("AQ")</code></td><td><code>[]</code></td></tr><tr><td><code>from_code("jpy")</code></td><td><code>.Some(JPY)</code> — Japanese Yen</td></tr><tr><td><code>from_code("ZWL")</code></td><td><code>.None</code> — withdrawn</td></tr><tr><td><code>from_code("XAD")</code></td><td><code>.Some(XAD)</code> — ISO name fallback, <code>symbol: .None</code></td></tr><tr><td><code>from_numeric(978u16)</code></td><td><code>.Some(EUR)</code></td></tr><tr><td><code>from_numeric(8u16)</code></td><td><code>.Some(ALL)</code></td></tr><tr><td><code>from_numeric(0u16)</code></td><td><code>.None</code></td></tr><tr><td><code>countries("EUR")</code></td><td>40 sorted region codes</td></tr><tr><td><code>countries("usd")</code></td><td>21 sorted region codes</td></tr><tr><td><code>countries("XAU")</code></td><td><code>[]</code></td></tr></tbody></table></div>
+
+<h2 id="metadata">metadata examples</h2>
+<div class="table-wrap"><table><thead><tr><th>code</th><th>numeric</th><th>minor_units</th><th>name</th><th>symbol</th></tr></thead><tbody><tr><td><code>AED</code></td><td><code>784</code></td><td><code>.Some(2u8)</code></td><td>United Arab Emirates Dirham</td><td><code>.Some("AED")</code></td></tr><tr><td><code>BHD</code></td><td><code>48</code></td><td><code>.Some(3u8)</code></td><td>Bahraini Dinar</td><td><code>.Some("BHD")</code></td></tr><tr><td><code>CLF</code></td><td><code>990</code></td><td><code>.Some(4u8)</code></td><td>Chilean Unit of Account (UF)</td><td><code>.None</code></td></tr><tr><td><code>EUR</code></td><td><code>978</code></td><td><code>.Some(2u8)</code></td><td>Euro</td><td><code>.Some("€")</code></td></tr><tr><td><code>GBP</code></td><td><code>826</code></td><td><code>.Some(2u8)</code></td><td>British Pound</td><td><code>.Some("£")</code></td></tr><tr><td><code>JPY</code></td><td><code>392</code></td><td><code>.Some(0u8)</code></td><td>Japanese Yen</td><td><code>.Some("¥")</code></td></tr><tr><td><code>USD</code></td><td><code>840</code></td><td><code>.Some(2u8)</code></td><td>US Dollar</td><td><code>.Some("$")</code></td></tr><tr><td><code>XAD</code></td><td><code>396</code></td><td><code>.Some(2u8)</code></td><td>Arab Accounting Dinar</td><td><code>.None</code></td></tr><tr><td><code>XAU</code></td><td><code>959</code></td><td><code>.None</code></td><td>Gold</td><td><code>.None</code></td></tr><tr><td><code>XXX</code></td><td><code>999</code></td><td><code>.None</code></td><td>Unknown Currency</td><td><code>.Some("¤")</code></td></tr></tbody></table></div>
+
+<h2 id="optional">optional fields</h2>
+<p><code>minor_units</code> is <code>.None</code> for the 13 ISO 4217 codes whose minor unit is N.A.:</p>
+<p><code>XAG</code>, <code>XAU</code>, <code>XBA</code>, <code>XBB</code>, <code>XBC</code>, <code>XBD</code>, <code>XDR</code>, <code>XPD</code>, <code>XPT</code>, <code>XSU</code>, <code>XTS</code>, <code>XUA</code>, <code>XXX</code>.</p>
+<p><code>symbol</code> is <code>.None</code> for 24 codes where CLDR defines no English symbol: <code>BOV</code>, <code>CHE</code>, <code>CHW</code>, <code>CLF</code>, <code>COU</code>, <code>MXV</code>, <code>SVC</code>, <code>USN</code>, <code>UYI</code>, <code>UYW</code>, <code>VED</code>, <code>XAD</code>, <code>XAG</code>, <code>XAU</code>, <code>XBA</code>, <code>XBB</code>, <code>XBC</code>, <code>XBD</code>, <code>XDR</code>, <code>XPD</code>, <code>XPT</code>, <code>XSU</code>, <code>XTS</code>, <code>XUA</code>.</p>
+<div class="callout"><p><strong>Symbols are literal CLDR strings.</strong> Some are currency codes (<code>AED</code>), some are glyphs (<code>€</code>, <code>£</code>), and <code>XOF</code> contains a narrow no-break space (<code>U+202F</code>). They are not guaranteed to be one grapheme or to fit every UI font.</p></div>
+
+<h2 id="allocation">complexity &amp; allocation</h2>
+<div class="table-wrap"><table><thead><tr><th>function</th><th>lookup</th><th>result allocation</th><th>notes</th></tr></thead><tbody><tr><td><code>from_country</code></td><td>O(log 255) binary search</td><td>none in lookup budget test</td><td>region lookup then currency lookup; returns owned struct</td></tr><tr><td><code>all_from_country</code></td><td>O(log 255 + 7)</td><td>output <code>Vec</code></td><td>primary plus matching secondary rows</td></tr><tr><td><code>from_code</code></td><td>O(log 178) binary search</td><td>none in lookup budget test</td><td>sorts and folds three ASCII bytes</td></tr><tr><td><code>from_numeric</code></td><td>O(178) linear scan</td><td>none in lookup budget test</td><td>no numeric index</td></tr><tr><td><code>countries</code></td><td>O(255 + 7 + K log K)</td><td>output <code>Vec&lt;str&gt;</code></td><td>K is number of territories, up to 40 for EUR</td></tr><tr><td><code>all</code></td><td>O(178)</td><td>output <code>Vec&lt;Currency&gt;</code></td><td>clones all rows</td></tr></tbody></table></div>
+<p>A test marked <code>@budget(max_heap_allocs: 0)</code> exercises representative <code>from_country("AE")</code>, <code>from_code("USD")</code> and <code>from_numeric(978u16)</code> lookups. Functions returning vectors allocate those vectors by design. There is no caching, mutation, global state or capability requirement.</p>
+
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">¤</span><span>currency <span class="ver">v0.1.1</span></span></div>
+      <p class="footer-note">Community documentation for the <code>currency</code> Blood package. MIT-licensed code; Unicode CLDR 49 data under the Unicode License V3. Not an official Blood publication.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">docs</span>
+      <div class="footer-links">
+        <a href="index.html">overview</a>
+        <a href="guide.html">guide</a>
+        <a href="api.html">api reference</a>
+        <a href="data.html">data &amp; provenance</a>
+        <a href="blood-reference.html">blood reference</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">project</span>
+      <div class="footer-links">
+        <a href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">source ↗</a>
+        <a href="https://github.com/LeonibelDev/blood-currency/releases/tag/v0.1.1" target="_blank" rel="noopener">release v0.1.1 ↗</a>
+        <a href="https://github.com/anomalyco/blood/issues/12440" target="_blank" rel="noopener">integration issue ↗</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">official blood</span>
+      <div class="footer-links">
+        <a href="https://blood-lang.org/" target="_blank" rel="noopener">blood-lang.org ↗</a>
+        <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">anomalyco/blood ↗</a>
+        <a href="blood-reference.html">reference index</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner">
+      <span>© 2026 Leonibel SR · MIT</span>
+      <span>static html · github pages</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 ISO 4217 currency metadata and country/territory-to-currency lookup for Blood. Pure Blood: `caps: []`, zero FFI, zero `unsafe`, no dependencies beyond `std`.
 
+Docs: https://leonibeldev.github.io/blood-currency/
+
 Like Java's `Currency.getInstance(Locale)`, you pass a country code and get the currency back, plus ISO 4217 metadata and the reverse currency-to-territories lookup.
 
 ## Install

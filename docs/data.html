@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data &amp; provenance — currency for Blood</title>
+<meta name="description" content="Data sources, coverage, multi-currency policy, minor units, symbols, licenses and integrity checks for the currency Blood package.">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://leonibeldev.github.io/blood-currency/data.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="currency · Blood package">
+<meta property="og:title" content="Data &amp; provenance — currency for Blood">
+<meta property="og:description" content="Data sources, coverage, multi-currency policy, minor units, symbols, licenses and integrity checks for the currency Blood package.">
+<meta property="og:url" content="https://leonibeldev.github.io/blood-currency/data.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="currency home">
+      <span class="brand-mark" aria-hidden="true">¤</span>
+      <span class="brand-name">currency</span>
+      <span class="ver">v0.1.1</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      menu
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Site"><a href="index.html">overview</a><a href="guide.html">guide</a><a href="api.html">api</a><a href="data.html" aria-current="page">data</a><a href="blood-reference.html">blood docs</a><a class="nav-github" href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">currency</a><span class="sep">/</span><span>data &amp; provenance</span></nav>
+    <h1>Data &amp; provenance</h1>
+    <p class="lead">Where every currency row comes from: Unicode CLDR 49, ISO 4217 List One, coverage numbers, policy decisions, license notices and update rules.</p>
+    <div class="page-meta"><span class="tag tag-red">CLDR 49</span><span class="tag">ISO 4217 List One</span><span class="tag">MIT + Unicode V3</span></div>
+  </div>
+</section>
+<div class="docs-layout">
+<aside class="sidebar" aria-label="Documentation navigation"><div class="side-group"><p class="side-title">docs</p><a href="guide.html">guide</a><a href="api.html">api reference</a><a href="data.html" aria-current="page">data &amp; provenance</a><a href="blood-reference.html">official blood docs</a></div><details class="side-group side-details" open><summary class="side-title">on this page</summary><a href="#sources">sources</a><a href="#coverage">coverage</a><a href="#territories">territories</a><a href="#multi-currency">multi-currency policy</a><a href="#minor-units">minor units</a><a href="#names-symbols">names &amp; symbols</a><a href="#licenses">licenses</a><a href="#updating">updating data</a><a href="#integrity">tests &amp; integrity</a></details></aside>
+<article class="prose">
+
+<h2 id="sources">sources</h2>
+<p>The table in <code>data.blood</code> is generated from two independent, versioned sources and then checked by the test suite.</p>
+<div class="table-wrap"><table><thead><tr><th>part</th><th>source</th><th>what it provides</th></tr></thead><tbody><tr><td><strong>Territories</strong></td><td><strong>Unicode CLDR 49</strong><br><code>cldr-core/supplemental/currencyData.json</code></td><td>Region → legal-tender currency entries (<code>region</code>), tender flags, and CLDR fraction data used for comparison.</td></tr><tr><td><strong>Names &amp; symbols</strong></td><td><strong>Unicode CLDR 49</strong><br><code>cldr-numbers-full/main/en/currencies.json</code></td><td>English <code>displayName</code> and <code>symbol</code> for each currency code.</td></tr><tr><td><strong>ISO metadata</strong></td><td><strong>ISO 4217 List One</strong> (SIX Group)<br>cross-checked via <code>datasets/currency-codes</code> <code>codes-all.csv</code></td><td>Alpha code, numeric code, official minor units (including N.A.) and an ISO fallback name.</td></tr></tbody></table></div>
+<p>The cross-check snapshot was matched on <strong>2026-12-06</strong>. Only current ISO rows are used: rows with a withdrawal date are excluded. CLDR territory assignments use active legal-tender entries (<code>_tender</code> is not <code>false</code>) with no end date.</p>
+
+<h2 id="coverage">coverage</h2>
+<div class="stats">
+  <div class="stat"><span class="stat-num">178</span><span class="stat-label">current ISO 4217 currencies</span></div>
+  <div class="stat"><span class="stat-num">255</span><span class="stat-label">CLDR regions with active tender</span></div>
+  <div class="stat"><span class="stat-num">7</span><span class="stat-label">additional tender entries</span></div>
+  <div class="stat"><span class="stat-num">153</span><span class="stat-label">codes used as territory tenders</span></div>
+  <div class="stat"><span class="stat-num">25</span><span class="stat-label">funds, metals &amp; special codes</span></div>
+</div>
+<p>There are <strong>262</strong> territory-currency usages in total: 255 primary assignments plus 7 additional legal-tender entries. CLDR exposes 266 region keys; 11 have no active tender and are intentionally unmapped: <code>AQ</code>, <code>BU</code>, <code>CP</code>, <code>CS</code>, <code>DD</code>, <code>SU</code>, <code>TP</code>, <code>YD</code>, <code>YU</code>, <code>ZR</code> and <code>ZZ</code>.</p>
+<p>All 153 codes that appear as CLDR active tenders exist in ISO 4217 List One. The remaining 25 ISO codes are not assigned to a territory in this dataset: <code>BOV</code>, <code>CHE</code>, <code>CHW</code>, <code>CLF</code>, <code>COU</code>, <code>MXV</code>, <code>SVC</code>, <code>USN</code>, <code>UYI</code>, <code>UYW</code>, <code>VED</code>, <code>XAD</code>, <code>XAG</code>, <code>XAU</code>, <code>XBA</code>, <code>XBB</code>, <code>XBC</code>, <code>XBD</code>, <code>XDR</code>, <code>XPD</code>, <code>XPT</code>, <code>XSU</code>, <code>XTS</code>, <code>XUA</code> and <code>XXX</code>.</p>
+
+<h2 id="territories">territories</h2>
+<p><code>from_country</code> and <code>all_from_country</code> accept CLDR region codes, so they cover ISO 3166-1 countries as well as region codes that CLDR keeps for practical use: <code>EU</code>, <code>XK</code>, <code>AC</code>, <code>DG</code>, <code>EA</code>, <code>IC</code> and <code>TA</code> are all mapped to a currency.</p>
+<div class="table-wrap"><table><thead><tr><th>code</th><th>primary</th><th>why</th></tr></thead><tbody><tr><td><code>EU</code></td><td><code>EUR</code></td><td>European Union</td></tr><tr><td><code>XK</code></td><td><code>EUR</code></td><td>Kosovo</td></tr><tr><td><code>AC</code></td><td><code>SHP</code></td><td>Ascension Island</td></tr><tr><td><code>DG</code></td><td><code>USD</code></td><td>Diego Garcia</td></tr><tr><td><code>EA</code></td><td><code>EUR</code></td><td>Ceuta and Melilla</td></tr><tr><td><code>IC</code></td><td><code>EUR</code></td><td>Canary Islands</td></tr><tr><td><code>TA</code></td><td><code>GBP</code></td><td>Tristan da Cunha</td></tr></tbody></table></div>
+<p>Codes outside the mapped region table return <code>.None</code>. A few examples worth memorising: <code>AQ</code> (Antarctica) and <code>ZZ</code> (unknown region) have no active tender; <code>UK</code> is not a region code (use <code>GB</code>); three-letter region mistakes such as <code>ESP</code> fail the length check.</p>
+
+<h2 id="multi-currency">multi-currency policy</h2>
+<p>For seven territories CLDR lists two legal-tender currencies. <code>from_country</code> chooses the national currency as primary, and <code>all_from_country</code> returns the full set with the primary first.</p>
+<div class="table-wrap"><table><thead><tr><th>territory</th><th>primary</th><th>additional</th><th>policy note</th></tr></thead><tbody><tr><td><code>BT</code></td><td><code>BTN</code></td><td><code>INR</code></td><td>Bhutanese Ngultrum is national; Indian Rupee is also legal tender.</td></tr><tr><td><code>HT</code></td><td><code>HTG</code></td><td><code>USD</code></td><td>Haitian Gourde is national.</td></tr><tr><td><code>LS</code></td><td><code>LSL</code></td><td><code>ZAR</code></td><td>Loti is national. <strong>Explicit override</strong>: CLDR lists ZAR first.</td></tr><tr><td><code>NA</code></td><td><code>NAD</code></td><td><code>ZAR</code></td><td>Namibian Dollar is national; South African Rand circulates.</td></tr><tr><td><code>PA</code></td><td><code>PAB</code></td><td><code>USD</code></td><td>Panamanian Balboa is national; US Dollar circulates.</td></tr><tr><td><code>PS</code></td><td><code>ILS</code></td><td><code>JOD</code></td><td>Israeli New Shekel primary; Jordanian Dinar also listed by CLDR.</td></tr><tr><td><code>ZW</code></td><td><code>ZWG</code></td><td><code>USD</code></td><td>Zimbabwe Gold is national; US Dollar is also legal tender.</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>One deliberate deviation from CLDR order.</strong> Lesotho <code>LS</code> has CLDR tender order <code>ZAR</code>, <code>LSL</code>. This package promotes <code>LSL</code> to primary because it is Lesotho's national currency, while keeping <code>ZAR</code> in <code>all_from_country("LS")</code> and <code>countries("ZAR")</code>. Every other primary follows the first active tender entry in CLDR order.</p></div>
+
+<h2 id="minor-units">minor units</h2>
+<p><code>minor_units</code> comes from ISO 4217 List One, not CLDR's localized digit preference. CLDR's <code>fractions</code> data uses zero digits for 15 currencies where ISO 4217 specifies 2 or 3; the package keeps the official ISO value so the field can be trusted for monetary arithmetic.</p>
+<div class="table-wrap"><table><thead><tr><th>code</th><th>CLDR digits</th><th>ISO minor_units used here</th></tr></thead><tbody><tr><td><code>AFN</code></td><td>0</td><td>2</td></tr><tr><td><code>ALL</code></td><td>0</td><td>2</td></tr><tr><td><code>COP</code></td><td>0</td><td>2</td></tr><tr><td><code>HUF</code></td><td>0</td><td>2</td></tr><tr><td><code>IDR</code></td><td>0</td><td>2</td></tr><tr><td><code>IQD</code></td><td>0</td><td>3</td></tr><tr><td><code>IRR</code></td><td>0</td><td>2</td></tr><tr><td><code>KPW</code></td><td>0</td><td>2</td></tr><tr><td><code>LAK</code></td><td>0</td><td>2</td></tr><tr><td><code>LBP</code></td><td>0</td><td>2</td></tr><tr><td><code>MGA</code></td><td>0</td><td>2</td></tr><tr><td><code>MMK</code></td><td>0</td><td>2</td></tr><tr><td><code>SOS</code></td><td>0</td><td>2</td></tr><tr><td><code>SYP</code></td><td>0</td><td>2</td></tr><tr><td><code>YER</code></td><td>0</td><td>2</td></tr></tbody></table></div>
+<p>Observed ISO values are <code>0</code>, <code>2</code>, <code>3</code> and <code>4</code> (for example <code>JPY</code> is 0, <code>BHD</code> is 3, <code>CLF</code> is 4), plus <code>.None</code> for the 13 codes where ISO 4217 says N.A. This field describes the standard fractional digits only; it is not a rounding policy.</p>
+
+<h2 id="names-symbols">names &amp; symbols</h2>
+<ul>
+  <li><code>name</code> is the CLDR English <code>displayName</code>, for example <code>"United Arab Emirates Dirham"</code> for <code>AED</code> and <code>"Japanese Yen"</code> for <code>JPY</code>.</li>
+  <li><code>XAD</code> has no CLDR display name or symbol. Its name falls back to the ISO 4217 name <code>"Arab Accounting Dinar"</code> and its symbol is <code>.None</code>.</li>
+  <li>24 current ISO codes have no English symbol in CLDR and therefore expose <code>symbol: .None</code>; the full list is in the <a class="text-link" href="api.html#optional">API reference</a>.</li>
+  <li>Symbols are literal CLDR strings: <code>"€"</code>, <code>"£"</code>, <code>"$"</code>, <code>"AED"</code>, and <code>"F CFA"</code> with a narrow no-break space for <code>XOF</code>. No symbol is substituted with the alphabetic code.</li>
+  <li>No plural forms (<code>displayName-count-one</code> etc.) are exposed; one English display name per currency is returned.</li>
+</ul>
+
+<h2 id="licenses">licenses</h2>
+<div class="callout"><p><strong>Package code:</strong> MIT License, see <a href="https://github.com/LeonibelDev/blood-currency/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE in the repository</a>.</p></div>
+<p><strong>Unicode CLDR 49 data</strong> is Copyright © 1991–2026 Unicode, Inc., licensed under the <strong>Unicode License V3</strong>. The full license text is included in the repository at <a href="https://github.com/LeonibelDev/blood-currency/blob/main/UNICODE-LICENSE.txt" target="_blank" rel="noopener">UNICODE-LICENSE.txt</a>.</p>
+<p><strong>ISO 4217 currency lists</strong> are published by SIX Group as the ISO 4217 maintenance agency. Numeric codes and minor units are factual data. The cross-check dataset <a href="https://github.com/datasets/currency-codes" target="_blank" rel="noopener">datasets/currency-codes</a> applies the Open Data Commons PDDL 1.0 to its selection and formatting; no license was found for the underlying ISO 4217 lists. Attribution and source notes are also kept in the package README and in the upstream integration branch's THIRD-PARTY-NOTICES.</p>
+
+<h2 id="updating">updating data</h2>
+<p><code>data.blood</code> is a generated file and should not be hand-edited. The data keeps three sorted static tables in <code>currency</code>:</p>
+<ul>
+  <li><code>CURRENCIES</code> — 178 rows, sorted by alphabetic code for binary search in <code>from_code</code>.</li>
+  <li><code>REGIONS</code> — 255 rows, sorted by territory code for binary search in <code>from_country</code>.</li>
+  <li><code>SECONDARY_REGIONS</code> — 7 rows for the additional legal tender in dual-tender territories.</li>
+</ul>
+<p>A data refresh should bump the CLDR release and ISO cross-check date, regenerate the rows, update the counts and differences in this page, and keep the lookup code and tests hand-reviewed. The public API and sorted-table ordering must stay unchanged.</p>
+<div class="code-panel"><div class="code-head"><span class="file">data.blood (excerpt)</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">CurrencyRow { code: &quot;EUR&quot;, numeric: 978u16, minor_units: .Some(2u8), name: &quot;Euro&quot;, symbol: .Some(&quot;€&quot;) }
+RegionRow { territory: &quot;ES&quot;, code: &quot;EUR&quot; }
+RegionRow { territory: &quot;LS&quot;, code: &quot;ZAR&quot; } // secondary; primary is LSL</code></pre></div>
+
+<h2 id="integrity">tests &amp; integrity</h2>
+<p>The package is verified with Blood 0.0.27:</p>
+<ul>
+  <li><code>blood check</code> — type and ownership check passes.</li>
+  <li><code>blood test</code> — 11 tests pass, covering lookups, ASCII case folding, malformed input, metadata values, multi-currency territories, reverse-mapping consistency and a zero-allocation budget for representative lookups.</li>
+  <li><code>blood lint</code> — 0 findings.</li>
+</ul>
+<p>The consistency test iterates every one of the 178 currencies, re-resolves it by code and numeric code, and checks that every territory returned by <code>countries</code> contains that currency and has it reachable through <code>all_from_country</code>. The integration proposal for first-party inclusion is <a href="https://github.com/anomalyco/blood/issues/12440" target="_blank" rel="noopener">anomalyco/blood#12440</a>.</p>
+
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">¤</span><span>currency <span class="ver">v0.1.1</span></span></div>
+      <p class="footer-note">Community documentation for the <code>currency</code> Blood package. MIT-licensed code; Unicode CLDR 49 data under the Unicode License V3. Not an official Blood publication.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">docs</span>
+      <div class="footer-links">
+        <a href="index.html">overview</a>
+        <a href="guide.html">guide</a>
+        <a href="api.html">api reference</a>
+        <a href="data.html">data &amp; provenance</a>
+        <a href="blood-reference.html">blood reference</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">project</span>
+      <div class="footer-links">
+        <a href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">source ↗</a>
+        <a href="https://github.com/LeonibelDev/blood-currency/releases/tag/v0.1.1" target="_blank" rel="noopener">release v0.1.1 ↗</a>
+        <a href="https://github.com/anomalyco/blood/issues/12440" target="_blank" rel="noopener">integration issue ↗</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">official blood</span>
+      <div class="footer-links">
+        <a href="https://blood-lang.org/" target="_blank" rel="noopener">blood-lang.org ↗</a>
+        <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">anomalyco/blood ↗</a>
+        <a href="blood-reference.html">reference index</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner">
+      <span>© 2026 Leonibel SR · MIT</span>
+      <span>static html · github pages</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
