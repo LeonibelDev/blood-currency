@@ -425,9 +425,9 @@ pre {
 .install-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  padding: 11px 12px 11px 15px;
+  padding: 13px 14px 13px 17px;
   border: 1px solid var(--rule);
   border-left: 3px solid var(--red);
   background: #0b0b0b;
@@ -436,7 +436,7 @@ pre {
 .install-prompt {
   flex: 0 0 auto;
   color: var(--red-ink);
-  font-size: 12.5px;
+  font-size: 14.5px;
   user-select: none;
 }
 
@@ -445,7 +445,7 @@ pre {
   min-width: 0;
   overflow-x: auto;
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.5;
   white-space: nowrap;
   scrollbar-width: thin;
@@ -1703,6 +1703,11 @@ td strong {
     white-space: normal;
     overflow-wrap: anywhere;
     overflow-x: visible;
+    font-size: 13.5px;
+  }
+
+  .install-prompt {
+    font-size: 13.5px;
   }
 
   .wordmark {
