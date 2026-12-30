@@ -1,10 +1,36 @@
-# currency
+<p align="center">
+  <img src="docs/assets/favicon.svg" alt="currency logo" width="96" height="96">
+</p>
 
-ISO 4217 currency metadata and country/territory-to-currency lookup for Blood. Pure Blood: `caps: []`, zero FFI, zero `unsafe`, no dependencies beyond `std`.
+<h1 align="center">currency</h1>
 
-Docs: https://leonibeldev.github.io/blood-currency/
+<p align="center">
+  ISO 4217 currency metadata and country/territory-to-currency lookup for Blood.<br>
+  Pure Blood: <code>caps: []</code>, zero FFI, zero <code>unsafe</code>, no dependencies beyond <code>std</code>.
+</p>
+
+<p align="center">
+  <a href="https://leonibeldev.github.io/blood-currency/"><strong>Documentation</strong></a>
+  ·
+  <a href="https://leonibeldev.github.io/blood-currency/guide.html">Guide</a>
+  ·
+  <a href="https://leonibeldev.github.io/blood-currency/api.html">API reference</a>
+  ·
+  <a href="https://leonibeldev.github.io/blood-currency/data.html">Data &amp; provenance</a>
+  ·
+  <a href="https://leonibeldev.github.io/blood-currency/blood-reference.html">Blood docs</a>
+</p>
 
 Like Java's `Currency.getInstance(Locale)`, you pass a country code and get the currency back, plus ISO 4217 metadata and the reverse currency-to-territories lookup.
+
+## Documentation
+
+The full documentation site is at **[leonibeldev.github.io/blood-currency](https://leonibeldev.github.io/blood-currency/)**:
+
+- [Guide](https://leonibeldev.github.io/blood-currency/guide.html) — install, first lookup, `Option` handling, dual-tender territories, reverse lookup and tests.
+- [API reference](https://leonibeldev.github.io/blood-currency/api.html) — every function signature, field, input rule, result matrix and complexity note.
+- [Data &amp; provenance](https://leonibeldev.github.io/blood-currency/data.html) — CLDR 49 and ISO 4217 sources, coverage, policy decisions and licenses.
+- [Official Blood reference](https://leonibeldev.github.io/blood-currency/blood-reference.html) — curated links to official Blood language, package and CLI documentation.
 
 ## Install
 
