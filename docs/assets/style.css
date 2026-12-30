@@ -210,7 +210,7 @@ pre {
   box-shadow: 0 0 0 rgba(220, 31, 58, 0);
   transform: translateX(0);
   transition:
-    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    transform 0.38s cubic-bezier(0.65, 0, 0.35, 1),
     box-shadow 0.25s ease,
     background 0.25s ease;
   will-change: transform;
@@ -238,7 +238,7 @@ pre {
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
-  transition: color 0.22s ease, transform 0.22s ease;
+  transition: color 0.24s ease, opacity 0.24s ease;
 }
 
 .lang-switch a[aria-current="true"] {
@@ -246,31 +246,17 @@ pre {
   font-weight: 600;
 }
 
-.lang-switch a:hover,
-.lang-switch a:focus-visible {
-  color: #090909;
-  transform: scale(1.06);
+.lang-switch a:not([aria-current="true"]):hover,
+.lang-switch a:not([aria-current="true"]):focus-visible {
+  color: #fff;
+}
+
+.lang-switch a:active {
+  opacity: 0.72;
 }
 
 .lang-switch a:focus-visible {
   outline-color: #fff;
-}
-
-.lang-switch:has(a:first-child:hover)::before,
-.lang-switch:has(a:first-child:focus-visible)::before {
-  transform: translateX(0);
-}
-
-.lang-switch:has(a:last-child:hover)::before,
-.lang-switch:has(a:last-child:focus-visible)::before {
-  transform: translateX(100%);
-}
-
-.lang-switch[data-active="es"]:has(a:last-child:hover) a:first-child,
-.lang-switch[data-active="es"]:has(a:last-child:focus-visible) a:first-child,
-.lang-switch[data-active="en"]:has(a:first-child:hover) a:last-child,
-.lang-switch[data-active="en"]:has(a:first-child:focus-visible) a:last-child {
-  color: var(--muted);
 }
 
 .nav {
@@ -355,6 +341,34 @@ pre {
 
 .site-main {
   display: block;
+}
+
+/* In-place language switch: fade the page body while the switch thumb slides */
+#main,
+.site-footer {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+html.lang-leaving #main,
+html.lang-leaving .site-footer {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+#main.page-enter,
+.site-footer.page-enter {
+  animation: page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .hero {
