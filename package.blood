@@ -2,7 +2,7 @@
 /// Pure Blood (`caps: []`), zero FFI, zero `unsafe`.
 Package {
     name: "currency"
-    version: "0.1.0"
+    version: "0.1.1"
     src: "."
     caps: []
 }

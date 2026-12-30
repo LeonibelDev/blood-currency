@@ -7,7 +7,7 @@ Like Java's `Currency.getInstance(Locale)`, you pass a country code and get the 
 ## Install
 
 ```sh
-blood pkg add github:LeonibelDev/blood-currency@v0.1.0 --name currency
+blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency
 ```
 
 ## Example
@@ -77,6 +77,8 @@ Seven territories use two legal-tender currencies. `from_country` returns the na
 - Package code and the table layout are MIT licensed, see [LICENSE](LICENSE).
 
 ## Development
+
+Tests live in `tests/currency_tests.blood`.
 
 ```sh
 blood check
