@@ -1,275 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>currency — ISO 4217 metadata and country lookup for Blood</title>
-<meta content="A pure-Blood package for ISO 4217 currency metadata and territory-to-currency lookup. Pass a country code, get the currency — zero FFI, zero unsafe." name="description"/>
-<meta content="#090909" name="theme-color"/>
-<link href="https://leonibeldev.github.io/blood-currency/" rel="canonical"/>
-<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<meta content="website" property="og:type"/>
-<meta content="currency · Blood package" property="og:site_name"/>
-<meta content="currency — ISO 4217 metadata and country lookup for Blood" property="og:title"/>
-<meta content="A pure-Blood package for ISO 4217 currency metadata and territory-to-currency lookup. Pass a country code, get the currency — zero FFI, zero unsafe." property="og:description"/>
-<meta content="https://leonibeldev.github.io/blood-currency/" property="og:url"/>
-<meta content="en_US" property="og:locale"/>
-<meta content="es_ES" property="og:locale:alternate"/>
-<meta content="summary" name="twitter:card"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="assets/style.css" rel="stylesheet"/>
-<link href="https://leonibeldev.github.io/blood-currency/" hreflang="en" rel="alternate"/>
-<link href="https://leonibeldev.github.io/blood-currency/es/" hreflang="es" rel="alternate"/>
-<link href="https://leonibeldev.github.io/blood-currency/" hreflang="x-default" rel="alternate"/>
-<script defer="" src="assets/site.js"></script>
+<meta name="description" content="A pure-Blood package for ISO 4217 currency metadata and territory-to-currency lookup. Pass a country code, get the currency — zero FFI, zero unsafe.">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://leonibeldev.github.io/blood-currency/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="currency · Blood package">
+<meta property="og:title" content="currency — ISO 4217 metadata and country lookup for Blood">
+<meta property="og:description" content="A pure-Blood package for ISO 4217 currency metadata and territory-to-currency lookup. Pass a country code, get the currency — zero FFI, zero unsafe.">
+<meta property="og:url" content="https://leonibeldev.github.io/blood-currency/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" hreflang="en" href="https://leonibeldev.github.io/blood-currency/">
+<link rel="alternate" hreflang="es" href="https://leonibeldev.github.io/blood-currency/es/">
+<link rel="alternate" hreflang="x-default" href="https://leonibeldev.github.io/blood-currency/">
+
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
 <header class="site-header">
-<div class="header-inner">
-<a aria-label="currency home" class="brand" href="index.html">
-<span aria-hidden="true" class="brand-mark">¤</span>
-<span class="brand-name">currency</span>
-<span class="ver">v0.1.1</span>
-</a>
-<div aria-label="Language" class="lang-switch" data-active="en"><a href="es/index.html" hreflang="es" lang="es">ES</a><a aria-current="true" href="index.html" hreflang="en" lang="en">EN</a></div>
-<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
-<span aria-hidden="true" class="bars"><span></span><span></span><span></span></span>
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="currency home">
+      <span class="brand-mark" aria-hidden="true">¤</span>
+      <span class="brand-name">currency</span>
+      <span class="ver">v0.1.1</span>
+    </a>
+    <div class="lang-switch" aria-label="Language" data-active="en"><a href="es/index.html" hreflang="es" lang="es">ES</a><a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
       menu
     </button>
-<nav aria-label="Site" class="nav" id="site-nav"><a aria-current="page" href="index.html">overview</a><a href="guide.html">guide</a><a href="api.html">api</a><a href="data.html">data</a><a href="blood-reference.html">blood docs</a><a class="nav-github" href="https://github.com/LeonibelDev/blood-currency" rel="noopener" target="_blank">github <span aria-hidden="true">↗</span></a></nav>
-</div>
+    <nav class="nav" id="site-nav" aria-label="Site"><a href="index.html" aria-current="page">overview</a><a href="guide.html">guide</a><a href="api.html">api</a><a href="data.html">data</a><a href="blood-reference.html">blood docs</a><a class="nav-github" href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a></nav>
+  </div>
 </header>
+
 <main id="main">
 <section class="hero">
-<div class="hero-inner">
-<div class="hero-top">
-<span class="hero-kicker">blood package // iso 4217</span>
-<span class="hero-stamp">v0.1.1 · mit · caps: []</span>
-</div>
-<div class="wordmark-wrap">
-<h1 class="wordmark">Currency</h1>
-<span aria-hidden="true" class="hero-mark">¤</span>
-</div>
-<p class="hero-lead">a <a class="stamp" href="guide.html">pure blood</a> package for <strong>ISO 4217</strong> currencies and country lookup. pass <code>"ES"</code>, get <code>"EUR"</code> — names, symbols, minor units, and every territory in between. <a class="stamp" href="data.html">zero unsafe</a></p>
-<p class="hero-sub">Like Java's <code>Currency.getInstance(Locale)</code>, built on static Unicode CLDR 49 and ISO 4217 data. No JVM, no FFI, no unsafe, no dependency beyond <code>std</code>.</p>
-<div class="install"><div class="install-bar"><span aria-hidden="true" class="install-prompt">$</span><code class="install-cmd" id="install-cmd">blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code><button aria-label="Copy command" class="copy-btn" data-copy-code="" type="button">copy</button></div></div>
-<div class="hero-actions">
-<a class="btn btn-primary" href="guide.html">read the guide <span aria-hidden="true" class="arrow">→</span></a>
-<a class="btn" href="api.html">api reference <span aria-hidden="true" class="arrow">→</span></a>
-<a class="btn" href="https://github.com/LeonibelDev/blood-currency" rel="noopener" target="_blank">source on github <span aria-hidden="true" class="arrow">↗</span></a>
-</div>
-<div aria-label="Package facts" class="stats">
-<div class="stat"><span class="stat-num">178</span><span class="stat-label">current ISO 4217 currencies</span></div>
-<div class="stat"><span class="stat-num">255</span><span class="stat-label">territories mapped to a primary</span></div>
-<div class="stat"><span class="stat-num">7</span><span class="stat-label">dual-tender territories</span></div>
-<div class="stat"><span class="stat-num">11</span><span class="stat-label">tests · check · lint clean</span></div>
-<div class="stat"><span class="stat-num">0<span class="unit">caps</span></span><span class="stat-label">no FFI · no unsafe · std only</span></div>
-</div>
-</div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="hero-kicker">blood package // iso 4217</span>
+      <span class="hero-stamp">v0.1.1 · mit · caps: []</span>
+    </div>
+    <div class="wordmark-wrap">
+      <h1 class="wordmark">Currency</h1>
+      <span class="hero-mark" aria-hidden="true">¤</span>
+    </div>
+    <p class="hero-lead">a <a class="stamp" href="guide.html">pure blood</a> package for <strong>ISO 4217</strong> currencies and country lookup. pass <code>"ES"</code>, get <code>"EUR"</code> — names, symbols, minor units, and every territory in between. <a class="stamp" href="data.html">zero unsafe</a></p>
+    <p class="hero-sub">Like Java's <code>Currency.getInstance(Locale)</code>, built on static Unicode CLDR 49 and ISO 4217 data. No JVM, no FFI, no unsafe, no dependency beyond <code>std</code>.</p>
+    <div class="install"><div class="install-bar"><span class="install-prompt" aria-hidden="true">$</span><code class="install-cmd" id="install-cmd">blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code><button class="copy-btn" type="button" data-copy-code aria-label="Copy command">copy</button></div></div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="guide.html">read the guide <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="api.html">api reference <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">source on github <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="stats" aria-label="Package facts">
+      <div class="stat"><span class="stat-num">178</span><span class="stat-label">current ISO 4217 currencies</span></div>
+      <div class="stat"><span class="stat-num">255</span><span class="stat-label">territories mapped to a primary</span></div>
+      <div class="stat"><span class="stat-num">7</span><span class="stat-label">dual-tender territories</span></div>
+      <div class="stat"><span class="stat-num">11</span><span class="stat-label">tests · check · lint clean</span></div>
+      <div class="stat"><span class="stat-num">0<span class="unit">caps</span></span><span class="stat-label">no FFI · no unsafe · std only</span></div>
+    </div>
+  </div>
 </section>
-<div aria-hidden="true" class="ticker"><div class="ticker-track"><span class="ticker-group"><span>USD</span><b>¤</b><span>EUR</span><b>¤</b><span>JPY</span><b>¤</b><span>GBP</span><b>¤</b><span>CHF</span><b>¤</b><span>CAD</span><b>¤</b><span>AUD</span><b>¤</b><span>CNY</span><b>¤</b><span>INR</span><b>¤</b><span>BRL</span><b>¤</b><span>MXN</span><b>¤</b><span>ARS</span><b>¤</b><span>CLP</span><b>¤</b><span>COP</span><b>¤</b><span>PEN</span><b>¤</b><span>ZAR</span><b>¤</b><span>NGN</span><b>¤</b><span>KES</span><b>¤</b><span>EGP</span><b>¤</b><span>SAR</span><b>¤</b><span>TRY</span><b>¤</b><span>RUB</span><b>¤</b><span>KRW</span><b>¤</b><span>SEK</span><b>¤</b><span>NOK</span><b>¤</b><span>DKK</span><b>¤</b><span>PLN</span><b>¤</b><span>CZK</span><b>¤</b><span>HUF</span><b>¤</b><span>AED</span><b>¤</b><span>ILS</span><b>¤</b><span>THB</span><b>¤</b><span>IDR</span><b>¤</b><span>MYR</span><b>¤</b><span>PHP</span><b>¤</b><span>VND</span><b>¤</b><span>SGD</span><b>¤</b><span>HKD</span><b>¤</b><span>NZD</span><b>¤</b><span>XAU</span><b>¤</b></span><span class="ticker-group"><span>USD</span><b>¤</b><span>EUR</span><b>¤</b><span>JPY</span><b>¤</b><span>GBP</span><b>¤</b><span>CHF</span><b>¤</b><span>CAD</span><b>¤</b><span>AUD</span><b>¤</b><span>CNY</span><b>¤</b><span>INR</span><b>¤</b><span>BRL</span><b>¤</b><span>MXN</span><b>¤</b><span>ARS</span><b>¤</b><span>CLP</span><b>¤</b><span>COP</span><b>¤</b><span>PEN</span><b>¤</b><span>ZAR</span><b>¤</b><span>NGN</span><b>¤</b><span>KES</span><b>¤</b><span>EGP</span><b>¤</b><span>SAR</span><b>¤</b><span>TRY</span><b>¤</b><span>RUB</span><b>¤</b><span>KRW</span><b>¤</b><span>SEK</span><b>¤</b><span>NOK</span><b>¤</b><span>DKK</span><b>¤</b><span>PLN</span><b>¤</b><span>CZK</span><b>¤</b><span>HUF</span><b>¤</b><span>AED</span><b>¤</b><span>ILS</span><b>¤</b><span>THB</span><b>¤</b><span>IDR</span><b>¤</b><span>MYR</span><b>¤</b><span>PHP</span><b>¤</b><span>VND</span><b>¤</b><span>SGD</span><b>¤</b><span>HKD</span><b>¤</b><span>NZD</span><b>¤</b><span>XAU</span><b>¤</b></span></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-group"><span>USD</span><b>¤</b><span>EUR</span><b>¤</b><span>JPY</span><b>¤</b><span>GBP</span><b>¤</b><span>CHF</span><b>¤</b><span>CAD</span><b>¤</b><span>AUD</span><b>¤</b><span>CNY</span><b>¤</b><span>INR</span><b>¤</b><span>BRL</span><b>¤</b><span>MXN</span><b>¤</b><span>ARS</span><b>¤</b><span>CLP</span><b>¤</b><span>COP</span><b>¤</b><span>PEN</span><b>¤</b><span>ZAR</span><b>¤</b><span>NGN</span><b>¤</b><span>KES</span><b>¤</b><span>EGP</span><b>¤</b><span>SAR</span><b>¤</b><span>TRY</span><b>¤</b><span>RUB</span><b>¤</b><span>KRW</span><b>¤</b><span>SEK</span><b>¤</b><span>NOK</span><b>¤</b><span>DKK</span><b>¤</b><span>PLN</span><b>¤</b><span>CZK</span><b>¤</b><span>HUF</span><b>¤</b><span>AED</span><b>¤</b><span>ILS</span><b>¤</b><span>THB</span><b>¤</b><span>IDR</span><b>¤</b><span>MYR</span><b>¤</b><span>PHP</span><b>¤</b><span>VND</span><b>¤</b><span>SGD</span><b>¤</b><span>HKD</span><b>¤</b><span>NZD</span><b>¤</b><span>XAU</span><b>¤</b></span><span class="ticker-group"><span>USD</span><b>¤</b><span>EUR</span><b>¤</b><span>JPY</span><b>¤</b><span>GBP</span><b>¤</b><span>CHF</span><b>¤</b><span>CAD</span><b>¤</b><span>AUD</span><b>¤</b><span>CNY</span><b>¤</b><span>INR</span><b>¤</b><span>BRL</span><b>¤</b><span>MXN</span><b>¤</b><span>ARS</span><b>¤</b><span>CLP</span><b>¤</b><span>COP</span><b>¤</b><span>PEN</span><b>¤</b><span>ZAR</span><b>¤</b><span>NGN</span><b>¤</b><span>KES</span><b>¤</b><span>EGP</span><b>¤</b><span>SAR</span><b>¤</b><span>TRY</span><b>¤</b><span>RUB</span><b>¤</b><span>KRW</span><b>¤</b><span>SEK</span><b>¤</b><span>NOK</span><b>¤</b><span>DKK</span><b>¤</b><span>PLN</span><b>¤</b><span>CZK</span><b>¤</b><span>HUF</span><b>¤</b><span>AED</span><b>¤</b><span>ILS</span><b>¤</b><span>THB</span><b>¤</b><span>IDR</span><b>¤</b><span>MYR</span><b>¤</b><span>PHP</span><b>¤</b><span>VND</span><b>¤</b><span>SGD</span><b>¤</b><span>HKD</span><b>¤</b><span>NZD</span><b>¤</b><span>XAU</span><b>¤</b></span></div></div>
+
 <section class="band" id="lookup">
-<div class="band-inner">
-<div class="rail">
-<span class="index">01 // lookup</span>
-<h2>country in.<br/>currency out.</h2>
-<p>One call maps an ISO 3166-1 alpha-2 or CLDR region code to its primary legal-tender currency. Case folds for ASCII letters; unknown codes return <code>.None</code>.</p>
-<div class="rail-links"><a href="guide.html#first-lookup">full walkthrough →</a></div>
-</div>
-<div class="band-body">
-<p class="lede">The main path is deliberately small: hand over a territory code and receive an owned <code>Currency</code> value. Seven territories use two currencies — <code>from_country</code> returns the national currency, while <code>all_from_country</code> returns every tender.</p>
-<div class="code-panel"><div class="code-head"><span class="file">lookup.blood</span><button aria-label="Copy code" class="copy-btn" data-copy-code="" type="button">copy</button></div><pre><code data-lang="blood">let assert .Some(es) = currency.from_country("ES")
-assert es.code == "EUR"
-assert es.name == "Euro"
-assert es.symbol == .Some("€")
+  <div class="band-inner">
+    <div class="rail">
+      <span class="index">01 // lookup</span>
+      <h2>country in.<br>currency out.</h2>
+      <p>One call maps an ISO 3166-1 alpha-2 or CLDR region code to its primary legal-tender currency. Case folds for ASCII letters; unknown codes return <code>.None</code>.</p>
+      <div class="rail-links"><a href="guide.html#first-lookup">full walkthrough →</a></div>
+    </div>
+    <div class="band-body">
+      <p class="lede">The main path is deliberately small: hand over a territory code and receive an owned <code>Currency</code> value. Seven territories use two currencies — <code>from_country</code> returns the national currency, while <code>all_from_country</code> returns every tender.</p>
+      <div class="code-panel"><div class="code-head"><span class="file">lookup.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">let assert .Some(es) = currency.from_country(&quot;ES&quot;)
+assert es.code == &quot;EUR&quot;
+assert es.name == &quot;Euro&quot;
+assert es.symbol == .Some(&quot;€&quot;)
 assert es.minor_units == .Some(2u8)
 assert es.numeric == 978u16
 
-let assert .Some(jp) = currency.from_country("jp")
-assert jp.code == "JPY"
+let assert .Some(jp) = currency.from_country(&quot;jp&quot;)
+assert jp.code == &quot;JPY&quot;
 assert jp.minor_units == .Some(0u8)</code></pre></div>
-<div class="mini-grid">
-<div class="mini"><strong>exact input, folded case</strong><span>Two ASCII letters for territories, three for currencies. No trimming, no fuzzy matching, no locale parsing.</span></div>
-<div class="mini"><strong>safe by return type</strong><span>Missing or malformed codes become <code>Option.None</code> or an empty vector instead of an exception.</span></div>
-<div class="mini"><strong>portable data</strong><span>Static tables compiled into the package. Works anywhere Blood runs, with no I/O and no host capabilities.</span></div>
-</div>
-</div>
-</div>
+      <div class="mini-grid">
+        <div class="mini"><strong>exact input, folded case</strong><span>Two ASCII letters for territories, three for currencies. No trimming, no fuzzy matching, no locale parsing.</span></div>
+        <div class="mini"><strong>safe by return type</strong><span>Missing or malformed codes become <code>Option.None</code> or an empty vector instead of an exception.</span></div>
+        <div class="mini"><strong>portable data</strong><span>Static tables compiled into the package. Works anywhere Blood runs, with no I/O and no host capabilities.</span></div>
+      </div>
+    </div>
+  </div>
 </section>
+
 <section class="band" id="api">
-<div class="band-inner">
-<div class="rail">
-<span class="index">02 // api</span>
-<h2>six functions.<br/>one struct.</h2>
-<p>Everything is in the <code>currency</code> namespace. Lookups return fresh values cloned from static tables, so results are easy to store and pass around.</p>
-<div class="rail-links"><a href="api.html">exhaustive API reference →</a></div>
-</div>
-<div class="band-body">
-<div class="table-wrap"><table><thead><tr><th>call</th><th>returns</th><th>use it for</th></tr></thead><tbody><tr><td><code>currency.from_country("ES")</code></td><td><code>Option&lt;Currency&gt;</code></td><td>primary currency for a territory</td></tr><tr><td><code>currency.all_from_country("LS")</code></td><td><code>Vec&lt;Currency&gt;</code></td><td>every legal tender, primary first</td></tr><tr><td><code>currency.from_code("jpy")</code></td><td><code>Option&lt;Currency&gt;</code></td><td>ISO 4217 alphabetic lookup</td></tr><tr><td><code>currency.from_numeric(978u16)</code></td><td><code>Option&lt;Currency&gt;</code></td><td>ISO 4217 numeric lookup</td></tr><tr><td><code>currency.countries("EUR")</code></td><td><code>Vec&lt;str&gt;</code></td><td>sorted territories using a currency</td></tr><tr><td><code>currency.all()</code></td><td><code>Vec&lt;Currency&gt;</code></td><td>all 178 currencies, sorted</td></tr></tbody></table></div>
-<div class="tag-list">
-<span class="tag tag-red">Currency</span>
-<span class="tag">code: str</span>
-<span class="tag">numeric: u16</span>
-<span class="tag">minor_units: Option&lt;u8&gt;</span>
-<span class="tag">name: str</span>
-<span class="tag">symbol: Option&lt;str&gt;</span>
-<span class="tag">@derive(Eq, Hash, Show)</span>
-</div>
-<p>Numeric codes and minor units follow ISO 4217 List One. English names and symbols come from Unicode CLDR 49. <code>minor_units</code> and <code>symbol</code> are optional because some funds and metals have no minor unit or no distinct symbol.</p>
-</div>
-</div>
+  <div class="band-inner">
+    <div class="rail">
+      <span class="index">02 // api</span>
+      <h2>six functions.<br>one struct.</h2>
+      <p>Everything is in the <code>currency</code> namespace. Lookups return fresh values cloned from static tables, so results are easy to store and pass around.</p>
+      <div class="rail-links"><a href="api.html">exhaustive API reference →</a></div>
+    </div>
+    <div class="band-body">
+      <div class="table-wrap"><table><thead><tr><th>call</th><th>returns</th><th>use it for</th></tr></thead><tbody><tr><td><code>currency.from_country("ES")</code></td><td><code>Option&lt;Currency&gt;</code></td><td>primary currency for a territory</td></tr><tr><td><code>currency.all_from_country("LS")</code></td><td><code>Vec&lt;Currency&gt;</code></td><td>every legal tender, primary first</td></tr><tr><td><code>currency.from_code("jpy")</code></td><td><code>Option&lt;Currency&gt;</code></td><td>ISO 4217 alphabetic lookup</td></tr><tr><td><code>currency.from_numeric(978u16)</code></td><td><code>Option&lt;Currency&gt;</code></td><td>ISO 4217 numeric lookup</td></tr><tr><td><code>currency.countries("EUR")</code></td><td><code>Vec&lt;str&gt;</code></td><td>sorted territories using a currency</td></tr><tr><td><code>currency.all()</code></td><td><code>Vec&lt;Currency&gt;</code></td><td>all 178 currencies, sorted</td></tr></tbody></table></div>
+      <div class="tag-list">
+        <span class="tag tag-red">Currency</span>
+        <span class="tag">code: str</span>
+        <span class="tag">numeric: u16</span>
+        <span class="tag">minor_units: Option&lt;u8&gt;</span>
+        <span class="tag">name: str</span>
+        <span class="tag">symbol: Option&lt;str&gt;</span>
+        <span class="tag">@derive(Eq, Hash, Show)</span>
+      </div>
+      <p>Numeric codes and minor units follow ISO 4217 List One. English names and symbols come from Unicode CLDR 49. <code>minor_units</code> and <code>symbol</code> are optional because some funds and metals have no minor unit or no distinct symbol.</p>
+    </div>
+  </div>
 </section>
+
 <section class="band" id="start">
-<div class="band-inner">
-<div class="rail">
-<span class="index">03 // start</span>
-<h2>three commands<br/>to first euro.</h2>
-<p>Works with Blood 0.0.27. Create a project, add the package from its tagged GitHub release, then run it.</p>
-<div class="rail-links"><a href="guide.html#install">installation details →</a></div>
-</div>
-<div class="band-body">
-<div class="steps">
-<div class="step">
-<h3>Create a Blood project</h3>
-<div class="code-panel"><div class="code-head"><span class="file">terminal</span><button aria-label="Copy code" class="copy-btn" data-copy-code="" type="button">copy</button></div><pre><code>blood new demo-currency
+  <div class="band-inner">
+    <div class="rail">
+      <span class="index">03 // start</span>
+      <h2>three commands<br>to first euro.</h2>
+      <p>Works with Blood 0.0.27. Create a project, add the package from its tagged GitHub release, then run it.</p>
+      <div class="rail-links"><a href="guide.html#install">installation details →</a></div>
+    </div>
+    <div class="band-body">
+      <div class="steps">
+        <div class="step">
+          <h3>Create a Blood project</h3>
+          <div class="code-panel"><div class="code-head"><span class="file">terminal</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code>blood new demo-currency
 cd demo-currency</code></pre></div>
-</div>
-<div class="step">
-<h3>Add the dependency</h3>
-<div class="code-panel"><div class="code-head"><span class="file">terminal</span><button aria-label="Copy code" class="copy-btn" data-copy-code="" type="button">copy</button></div><pre><code>blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code></pre></div>
-</div>
-<div class="step">
-<h3>Write a lookup and run it</h3>
-<div class="code-panel"><div class="code-head"><span class="file">main.blood</span><button aria-label="Copy code" class="copy-btn" data-copy-code="" type="button">copy</button></div><pre><code data-lang="blood">namespace demo_currency
+        </div>
+        <div class="step">
+          <h3>Add the dependency</h3>
+          <div class="code-panel"><div class="code-head"><span class="file">terminal</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code>blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code></pre></div>
+        </div>
+        <div class="step">
+          <h3>Write a lookup and run it</h3>
+          <div class="code-panel"><div class="code-head"><span class="file">main.blood</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code data-lang="blood">namespace demo_currency
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    let message: str = match currency.from_country("ES") {
+    let message: str = match currency.from_country(&quot;ES&quot;) {
         .Some(cur) =&gt; {
             let symbol: str = match cur.symbol {
                 .Some(s) =&gt; s,
-                .None =&gt; "sin simbolo",
+                .None =&gt; &quot;sin simbolo&quot;,
             }
-            "ES -&gt; ${cur.code} (${cur.name}, ${symbol})\n"
+            &quot;ES -&gt; ${cur.code} (${cur.name}, ${symbol})\n&quot;
         },
-        .None =&gt; "ES -&gt; sin moneda\n",
+        .None =&gt; &quot;ES -&gt; sin moneda\n&quot;,
     }
     std.sys.Stdio.write_out(message)?
 }</code></pre></div>
-</div>
-</div>
-<div class="code-panel"><div class="code-head"><span class="file">terminal</span><button aria-label="Copy code" class="copy-btn" data-copy-code="" type="button">copy</button></div><pre><code>$ blood run
+        </div>
+      </div>
+      <div class="code-panel"><div class="code-head"><span class="file">terminal</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div><pre><code>$ blood run
 ES -&gt; EUR (Euro, €)</code></pre></div>
-<p>For a pure library or test suite you only need the first two steps and a test calling <code>currency.from_country(...)</code>. The <a class="text-link" href="guide.html">guide</a> covers errors, reverse lookup, multi-tender territories, and tests.</p>
-</div>
-</div>
+      <p>For a pure library or test suite you only need the first two steps and a test calling <code>currency.from_country(...)</code>. The <a class="text-link" href="guide.html">guide</a> covers errors, reverse lookup, multi-tender territories, and tests.</p>
+    </div>
+  </div>
 </section>
+
 <section class="band" id="inside">
-<div class="band-inner">
-<div class="rail">
-<span class="index">04 // inside</span>
-<h2>small package,<br/>serious data.</h2>
-<p>Every table is generated, sorted, documented, and checked by tests. Nothing is downloaded at runtime.</p>
-<div class="rail-links"><a href="data.html">data provenance →</a></div>
-</div>
-<div class="band-body">
-<div class="cards">
-<div class="card"><span class="card-num">01 / territories</span><h3>255 territory assignments</h3><p>CLDR 49 region data covers ISO 3166-1 countries plus CLDR region codes such as EU, XK, AC, DG, EA, IC and TA.</p><span class="card-tag">active legal tender only</span></div>
-<div class="card"><span class="card-num">02 / metadata</span><h3>178 current ISO 4217 codes</h3><p>Alphabetic code, numeric code, official minor units, English name and symbol — including funds, metals, XAD, XTS and XXX.</p><span class="card-tag">no withdrawn currencies</span></div>
-<div class="card"><span class="card-num">03 / dual tender</span><h3>Seven multi-currency territories</h3><p>BT, HT, LS, NA, PA, PS and ZW expose a deterministic national primary and a complete list of legal tender.</p><span class="card-tag">LSL prioritised over ZAR in LS</span></div>
-<div class="card"><span class="card-num">04 / reverse</span><h3>Currency → territories</h3><p><code>countries("EUR")</code> returns 40 sorted region codes. <code>countries("XAU")</code> returns an empty vector.</p><span class="card-tag">sorted ASCII order</span></div>
-<div class="card"><span class="card-num">05 / pure blood</span><h3>caps: [] · zero unsafe</h3><p>No FFI, no host capabilities, no dependencies beyond <code>std</code>. A <code>@budget(max_heap_allocs: 0)</code> test covers representative lookups.</p><span class="card-tag">binary search for codes</span></div>
-<div class="card"><span class="card-num">06 / provenance</span><h3>Traceable sources</h3><p>Unicode CLDR 49 and ISO 4217 List One, with license notices included and every policy choice written down.</p><span class="card-tag">unicode license v3</span></div>
-</div>
-</div>
-</div>
+  <div class="band-inner">
+    <div class="rail">
+      <span class="index">04 // inside</span>
+      <h2>small package,<br>serious data.</h2>
+      <p>Every table is generated, sorted, documented, and checked by tests. Nothing is downloaded at runtime.</p>
+      <div class="rail-links"><a href="data.html">data provenance →</a></div>
+    </div>
+    <div class="band-body">
+      <div class="cards">
+        <div class="card"><span class="card-num">01 / territories</span><h3>255 territory assignments</h3><p>CLDR 49 region data covers ISO 3166-1 countries plus CLDR region codes such as EU, XK, AC, DG, EA, IC and TA.</p><span class="card-tag">active legal tender only</span></div>
+        <div class="card"><span class="card-num">02 / metadata</span><h3>178 current ISO 4217 codes</h3><p>Alphabetic code, numeric code, official minor units, English name and symbol — including funds, metals, XAD, XTS and XXX.</p><span class="card-tag">no withdrawn currencies</span></div>
+        <div class="card"><span class="card-num">03 / dual tender</span><h3>Seven multi-currency territories</h3><p>BT, HT, LS, NA, PA, PS and ZW expose a deterministic national primary and a complete list of legal tender.</p><span class="card-tag">LSL prioritised over ZAR in LS</span></div>
+        <div class="card"><span class="card-num">04 / reverse</span><h3>Currency → territories</h3><p><code>countries("EUR")</code> returns 40 sorted region codes. <code>countries("XAU")</code> returns an empty vector.</p><span class="card-tag">sorted ASCII order</span></div>
+        <div class="card"><span class="card-num">05 / pure blood</span><h3>caps: [] · zero unsafe</h3><p>No FFI, no host capabilities, no dependencies beyond <code>std</code>. A <code>@budget(max_heap_allocs: 0)</code> test covers representative lookups.</p><span class="card-tag">binary search for codes</span></div>
+        <div class="card"><span class="card-num">06 / provenance</span><h3>Traceable sources</h3><p>Unicode CLDR 49 and ISO 4217 List One, with license notices included and every policy choice written down.</p><span class="card-tag">unicode license v3</span></div>
+      </div>
+    </div>
+  </div>
 </section>
+
 <section class="band" id="docs">
-<div class="band-inner">
-<div class="rail">
-<span class="index">05 // docs</span>
-<h2>read it like<br/>a reference.</h2>
-<p>Package guide, exhaustive API reference, data provenance, and a curated index of official Blood documentation.</p>
-<div class="rail-links"><a href="blood-reference.html">official Blood docs →</a></div>
-</div>
-<div class="band-body">
-<div class="link-grid">
-<a class="link-card" href="guide.html"><span class="path">guide.html</span><h3>Guide</h3><p>Install the package, make your first lookup, handle missing codes, work with multi-tender territories, and use it in tests.</p><span class="go">read →</span></a>
-<a class="link-card" href="api.html"><span class="path">api.html</span><h3>API reference</h3><p>Every function signature, struct field, input rule, complexity note, result matrix and metadata example.</p><span class="go">read →</span></a>
-<a class="link-card" href="data.html"><span class="path">data.html</span><h3>Data &amp; provenance</h3><p>CLDR 49 and ISO 4217 sources, coverage numbers, minor-unit decisions, symbols, licenses and update policy.</p><span class="go">read →</span></a>
-<a class="link-card" href="blood-reference.html"><span class="path">blood-reference.html</span><h3>Official Blood reference</h3><p>Annotated index of official Blood docs: language guide, ownership, effects, packages, testing, style and CLI.</p><span class="go">read →</span></a>
-</div>
-<div class="callout">
-<p><strong>Community documentation.</strong> This site documents the <code>currency</code> package maintained by Leonibel SR. It is not an official Blood publication. For language documentation, standard library APIs and contribution rules, use the <a class="text-link" href="blood-reference.html">official Blood reference</a>.</p>
-</div>
-</div>
-</div>
+  <div class="band-inner">
+    <div class="rail">
+      <span class="index">05 // docs</span>
+      <h2>read it like<br>a reference.</h2>
+      <p>Package guide, exhaustive API reference, data provenance, and a curated index of official Blood documentation.</p>
+      <div class="rail-links"><a href="blood-reference.html">official Blood docs →</a></div>
+    </div>
+    <div class="band-body">
+      <div class="link-grid">
+        <a class="link-card" href="guide.html"><span class="path">guide.html</span><h3>Guide</h3><p>Install the package, make your first lookup, handle missing codes, work with multi-tender territories, and use it in tests.</p><span class="go">read →</span></a>
+        <a class="link-card" href="api.html"><span class="path">api.html</span><h3>API reference</h3><p>Every function signature, struct field, input rule, complexity note, result matrix and metadata example.</p><span class="go">read →</span></a>
+        <a class="link-card" href="data.html"><span class="path">data.html</span><h3>Data &amp; provenance</h3><p>CLDR 49 and ISO 4217 sources, coverage numbers, minor-unit decisions, symbols, licenses and update policy.</p><span class="go">read →</span></a>
+        <a class="link-card" href="blood-reference.html"><span class="path">blood-reference.html</span><h3>Official Blood reference</h3><p>Annotated index of official Blood docs: language guide, ownership, effects, packages, testing, style and CLI.</p><span class="go">read →</span></a>
+      </div>
+      <div class="callout">
+        <p><strong>Community documentation.</strong> This site documents the <code>currency</code> package maintained by Leonibel SR. It is not an official Blood publication. For language documentation, standard library APIs and contribution rules, use the <a class="text-link" href="blood-reference.html">official Blood reference</a>.</p>
+      </div>
+    </div>
+  </div>
 </section>
+
 <section class="band" id="get">
-<div class="band-inner">
-<div class="rail">
-<span class="index">06 // install</span>
-<h2>ship it.</h2>
-<p>One dependency, zero capabilities, data included. MIT-licensed code and documented Unicode/ISO notices.</p>
-</div>
-<div class="band-body">
-<div class="cta-panel">
-<div class="install-bar">
-<span aria-hidden="true" class="install-prompt">$</span>
-<code class="install-cmd">blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code>
-<button aria-label="Copy command" class="copy-btn" data-copy-code="" type="button">copy</button>
-</div>
-<div class="hero-actions">
-<a class="btn btn-primary" href="guide.html">start the guide <span aria-hidden="true" class="arrow">→</span></a>
-<a class="btn" href="https://github.com/LeonibelDev/blood-currency" rel="noopener" target="_blank">github <span aria-hidden="true" class="arrow">↗</span></a>
-<a class="btn" href="https://github.com/anomalyco/blood/issues/12440" rel="noopener" target="_blank">integration proposal #12440 <span aria-hidden="true" class="arrow">↗</span></a>
-</div>
-</div>
-</div>
-</div>
+  <div class="band-inner">
+    <div class="rail">
+      <span class="index">06 // install</span>
+      <h2>ship it.</h2>
+      <p>One dependency, zero capabilities, data included. MIT-licensed code and documented Unicode/ISO notices.</p>
+    </div>
+    <div class="band-body">
+      <div class="cta-panel">
+        <div class="install-bar">
+          <span class="install-prompt" aria-hidden="true">$</span>
+          <code class="install-cmd">blood pkg add github:LeonibelDev/blood-currency@v0.1.1 --name currency</code>
+          <button class="copy-btn" type="button" data-copy-code aria-label="Copy command">copy</button>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="guide.html">start the guide <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/anomalyco/blood/issues/12440" target="_blank" rel="noopener">integration proposal #12440 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
+
 <footer class="site-footer">
-<div class="footer-inner">
-<div>
-<div class="footer-brand"><span aria-hidden="true" class="brand-mark small">¤</span><span>currency <span class="ver">v0.1.1</span></span></div>
-<p class="footer-note">Community documentation for the <code>currency</code> Blood package. MIT-licensed code; Unicode CLDR 49 data under the Unicode License V3. Not an official Blood publication.</p>
-</div>
-<div class="footer-col">
-<span class="footer-title">docs</span>
-<div class="footer-links">
-<a href="index.html">overview</a>
-<a href="guide.html">guide</a>
-<a href="api.html">api reference</a>
-<a href="data.html">data &amp; provenance</a>
-<a href="blood-reference.html">blood reference</a>
-</div>
-</div>
-<div class="footer-col">
-<span class="footer-title">project</span>
-<div class="footer-links">
-<a href="https://github.com/LeonibelDev/blood-currency" rel="noopener" target="_blank">source ↗</a>
-<a href="https://github.com/LeonibelDev/blood-currency/releases/tag/v0.1.1" rel="noopener" target="_blank">release v0.1.1 ↗</a>
-<a href="https://github.com/anomalyco/blood/issues/12440" rel="noopener" target="_blank">integration issue ↗</a>
-</div>
-</div>
-<div class="footer-col">
-<span class="footer-title">official blood</span>
-<div class="footer-links">
-<a href="https://blood-lang.org/" rel="noopener" target="_blank">blood-lang.org ↗</a>
-<a href="https://github.com/anomalyco/blood" rel="noopener" target="_blank">anomalyco/blood ↗</a>
-<a href="blood-reference.html">reference index</a>
-</div>
-</div>
-</div>
-<div class="footer-bottom">
-<div class="footer-inner">
-<span>© 2026 Leonibel SR · MIT</span>
-<span>static html · github pages</span>
-</div>
-</div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">¤</span><span>currency <span class="ver">v0.1.1</span></span></div>
+      <p class="footer-note">Community documentation for the <code>currency</code> Blood package. MIT-licensed code; Unicode CLDR 49 data under the Unicode License V3. Not an official Blood publication.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">docs</span>
+      <div class="footer-links">
+        <a href="index.html">overview</a>
+        <a href="guide.html">guide</a>
+        <a href="api.html">api reference</a>
+        <a href="data.html">data &amp; provenance</a>
+        <a href="blood-reference.html">blood reference</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">project</span>
+      <div class="footer-links">
+        <a href="https://github.com/LeonibelDev/blood-currency" target="_blank" rel="noopener">source ↗</a>
+        <a href="https://github.com/LeonibelDev/blood-currency/releases/tag/v0.1.1" target="_blank" rel="noopener">release v0.1.1 ↗</a>
+        <a href="https://github.com/anomalyco/blood/issues/12440" target="_blank" rel="noopener">integration issue ↗</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-title">official blood</span>
+      <div class="footer-links">
+        <a href="https://blood-lang.org/" target="_blank" rel="noopener">blood-lang.org ↗</a>
+        <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">anomalyco/blood ↗</a>
+        <a href="blood-reference.html">reference index</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner">
+      <span>© 2026 Leonibel SR · MIT</span>
+      <span>static html · github pages</span>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
