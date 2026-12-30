@@ -3,6 +3,48 @@
   "use strict";
 
   var isSpanish = document.documentElement.lang === "es";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Language switch: slide the active pill to the target, then navigate
+  var langSwitch = document.querySelector(".lang-switch");
+  if (langSwitch) {
+    var langLinks = Array.prototype.slice.call(langSwitch.querySelectorAll("a"));
+    var currentLang = langSwitch.querySelector('a[aria-current="true"]');
+    if (currentLang) {
+      langSwitch.setAttribute("data-active", currentLang.getAttribute("lang"));
+    }
+
+    var switching = false;
+    langLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        if (link.getAttribute("aria-current") === "true") {
+          event.preventDefault();
+          return;
+        }
+        event.preventDefault();
+        if (switching) return;
+        switching = true;
+
+        langLinks.forEach(function (item) {
+          item.removeAttribute("aria-current");
+        });
+        link.setAttribute("aria-current", "true");
+        langSwitch.setAttribute("data-active", link.getAttribute("lang"));
+
+        var href = link.href;
+        if (reduceMotion) {
+          window.location.href = href;
+          return;
+        }
+        window.setTimeout(function () {
+          window.location.href = href;
+        }, 260);
+      });
+    });
+  }
 
   // Mobile navigation
   var toggle = document.querySelector(".nav-toggle");

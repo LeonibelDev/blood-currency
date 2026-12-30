@@ -185,39 +185,92 @@ pre {
 }
 
 .lang-switch {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   flex: 0 0 auto;
-  gap: 1px;
   margin-left: auto;
   padding: 2px;
   border: 1px solid var(--rule);
   border-radius: 999px;
+  isolation: isolate;
+}
+
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  border-radius: 999px;
+  background: var(--red);
+  box-shadow: 0 0 0 rgba(220, 31, 58, 0);
+  transform: translateX(0);
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  will-change: transform;
+}
+
+.lang-switch[data-active="en"]::before {
+  transform: translateX(100%);
+}
+
+.lang-switch:hover::before {
+  box-shadow: 0 0 18px rgba(220, 31, 58, 0.32);
 }
 
 .lang-switch a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  padding: 4px 7px;
+  width: 28px;
+  padding: 4px 0;
   border-radius: 999px;
   color: var(--muted);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.lang-switch a:hover {
-  color: #fff;
+  transition: color 0.22s ease, transform 0.22s ease;
 }
 
 .lang-switch a[aria-current="true"] {
-  background: var(--red);
   color: #090909;
   font-weight: 600;
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  color: #090909;
+  transform: scale(1.06);
+}
+
+.lang-switch a:focus-visible {
+  outline-color: #fff;
+}
+
+.lang-switch:has(a:first-child:hover)::before,
+.lang-switch:has(a:first-child:focus-visible)::before {
+  transform: translateX(0);
+}
+
+.lang-switch:has(a:last-child:hover)::before,
+.lang-switch:has(a:last-child:focus-visible)::before {
+  transform: translateX(100%);
+}
+
+.lang-switch[data-active="es"]:has(a:last-child:hover) a:first-child,
+.lang-switch[data-active="es"]:has(a:last-child:focus-visible) a:first-child,
+.lang-switch[data-active="en"]:has(a:first-child:hover) a:last-child,
+.lang-switch[data-active="en"]:has(a:first-child:focus-visible) a:last-child {
+  color: var(--muted);
 }
 
 .nav {
@@ -1752,6 +1805,32 @@ td strong {
 
   .wordmark {
     font-size: clamp(50px, 15.8vw, 72px);
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: site-fade-out 0.16s ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: site-fade-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes site-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes site-fade-in {
+  from {
+    opacity: 0;
   }
 }
 
