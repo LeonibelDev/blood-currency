@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  var isSpanish = document.documentElement.lang === "es";
+
   // Mobile navigation
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -107,7 +109,9 @@
       var previous = button.textContent;
       copyText(text.trim()).then(function (ok) {
         if (!ok) selectContents(target);
-        button.textContent = ok ? "copied" : "press ctrl+c";
+        button.textContent = ok
+          ? (isSpanish ? "copiado" : "copied")
+          : (isSpanish ? "pulsa ctrl+c" : "press ctrl+c");
         if (ok) button.setAttribute("data-copied", "");
         window.setTimeout(function () {
           button.textContent = previous;
@@ -122,7 +126,7 @@
     var link = document.createElement("a");
     link.className = "anchor";
     link.href = "#" + heading.id;
-    link.setAttribute("aria-label", "Link to " + heading.textContent);
+    link.setAttribute("aria-label", (isSpanish ? "Enlace a " : "Link to ") + heading.textContent);
     link.textContent = "#";
     heading.insertBefore(link, heading.firstChild);
   });

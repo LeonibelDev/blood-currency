@@ -19,6 +19,8 @@
   <a href="https://leonibeldev.github.io/blood-currency/data.html">Data &amp; provenance</a>
   ·
   <a href="https://leonibeldev.github.io/blood-currency/blood-reference.html">Blood docs</a>
+  ·
+  <a href="https://leonibeldev.github.io/blood-currency/es/">Español</a>
 </p>
 
 `currency` is a static, pure-Blood lookup package for ISO 4217 currency data. Pass a territory code such as `"ES"` and get its primary currency (`EUR`); pass an alphabetic or numeric ISO 4217 code and get the full metadata record. Like Java's `Currency.getInstance(Locale)`, but with `Option` returns, no JVM, no locale parsing, and no runtime data files.
@@ -315,7 +317,7 @@ Tests live in `tests/currency_tests.blood` and currently pass 11 tests, includin
 
 ## Documentation and official Blood
 
-Full documentation: **[leonibeldev.github.io/blood-currency](https://leonibeldev.github.io/blood-currency/)**
+Full documentation: **[leonibeldev.github.io/blood-currency](https://leonibeldev.github.io/blood-currency/)** · **[Español](https://leonibeldev.github.io/blood-currency/es/)**
 
 - [Guide](https://leonibeldev.github.io/blood-currency/guide.html) — installation, lookups, `Option` handling, region codes, testing and patterns.
 - [API reference](https://leonibeldev.github.io/blood-currency/api.html) — every function, field, input rule, result matrix and complexity note.
