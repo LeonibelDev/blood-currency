@@ -1,0 +1,249 @@
+/// Unit, metadata, consistency, and allocation tests for `currency`.
+namespace currency.tests
+
+priv fn from_country_ok(territory: str) -> currency.Currency needs { std.test.Asserts } {
+    let assert .Some(cur) = currency.from_country(territory)
+    cur
+}
+
+priv fn from_code_ok(code: str) -> currency.Currency needs { std.test.Asserts } {
+    let assert .Some(cur) = currency.from_code(code)
+    cur
+}
+
+priv fn region_codes(regions: [str]) -> str {
+    std.text.join(regions.to_vec(), ",")
+}
+
+priv fn currency_codes(currencies: [currency.Currency]) -> str {
+    let codes: Vec<str> = []
+    for cur in currencies {
+        codes.push(cur.code.clone())
+    }
+    std.text.join(codes, ",")
+}
+
+test "from_country resolves primary currencies for ISO territories" {
+    assert from_country_ok("ES").code == "EUR"
+    assert from_country_ok("DE").code == "EUR"
+    assert from_country_ok("US").code == "USD"
+    assert from_country_ok("GB").code == "GBP"
+    assert from_country_ok("CH").code == "CHF"
+    assert from_country_ok("JP").code == "JPY"
+    assert from_country_ok("IN").code == "INR"
+    assert from_country_ok("BR").code == "BRL"
+    assert from_country_ok("MX").code == "MXN"
+    assert from_country_ok("AR").code == "ARS"
+    assert from_country_ok("CL").code == "CLP"
+    assert from_country_ok("CO").code == "COP"
+    assert from_country_ok("PE").code == "PEN"
+    assert from_country_ok("VE").code == "VES"
+    assert from_country_ok("ZA").code == "ZAR"
+    assert from_country_ok("NG").code == "NGN"
+    assert from_country_ok("KE").code == "KES"
+    assert from_country_ok("EG").code == "EGP"
+    assert from_country_ok("SA").code == "SAR"
+    assert from_country_ok("TR").code == "TRY"
+    assert from_country_ok("RU").code == "RUB"
+    assert from_country_ok("CN").code == "CNY"
+    assert from_country_ok("KR").code == "KRW"
+    assert from_country_ok("AU").code == "AUD"
+    assert from_country_ok("CA").code == "CAD"
+    assert from_country_ok("EU").code == "EUR"
+    assert from_country_ok("XK").code == "EUR"
+}
+
+test "from_country folds ASCII case only" {
+    assert from_country_ok("es") == from_country_ok("ES")
+    assert from_country_ok("uS").code == "USD"
+    assert from_country_ok("jP").code == "JPY"
+}
+
+test "from_country selects the national currency for multi-currency territories" {
+    assert from_country_ok("BT").code == "BTN"
+    assert from_country_ok("HT").code == "HTG"
+    assert from_country_ok("LS").code == "LSL"
+    assert from_country_ok("NA").code == "NAD"
+    assert from_country_ok("PA").code == "PAB"
+    assert from_country_ok("PS").code == "ILS"
+    assert from_country_ok("ZW").code == "ZWG"
+}
+
+test "all_from_country returns every legal-tender currency with the primary first" {
+    assert currency_codes(currency.all_from_country("BT")) == "BTN,INR"
+    assert currency_codes(currency.all_from_country("HT")) == "HTG,USD"
+    assert currency_codes(currency.all_from_country("LS")) == "LSL,ZAR"
+    assert currency_codes(currency.all_from_country("NA")) == "NAD,ZAR"
+    assert currency_codes(currency.all_from_country("PA")) == "PAB,USD"
+    assert currency_codes(currency.all_from_country("PS")) == "ILS,JOD"
+    assert currency_codes(currency.all_from_country("ZW")) == "ZWG,USD"
+    assert currency_codes(currency.all_from_country("US")) == "USD"
+    assert currency_codes(currency.all_from_country("es")) == "EUR"
+    assert currency.all_from_country("AQ").is_empty()
+    assert currency.all_from_country("ZZ").is_empty()
+    assert currency.all_from_country("xx").is_empty()
+}
+
+test "from_country rejects malformed and unknown territory codes" {
+    assert currency.from_country("").is_none()
+    assert currency.from_country("E").is_none()
+    assert currency.from_country("ESP").is_none()
+    assert currency.from_country("E1").is_none()
+    assert currency.from_country("1E").is_none()
+    assert currency.from_country(" U").is_none()
+    assert currency.from_country("U ").is_none()
+    assert currency.from_country("é").is_none()
+    assert currency.from_country("€€").is_none()
+    assert currency.from_country("UK").is_none()
+    assert currency.from_country("AQ").is_none()
+    assert currency.from_country("ZZ").is_none()
+}
+
+test "from_code exposes ISO 4217 metadata" {
+    let eur = from_code_ok("EUR")
+    assert eur.numeric == 978u16
+    assert eur.minor_units == .Some(2u8)
+    assert eur.name == "Euro"
+    assert eur.symbol == .Some("€")
+
+    let usd = from_code_ok("USD")
+    assert usd.numeric == 840u16
+    assert usd.name == "US Dollar"
+    assert usd.symbol == .Some("$")
+
+    let jpy = from_code_ok("JPY")
+    assert jpy.numeric == 392u16
+    assert jpy.minor_units == .Some(0u8)
+    assert jpy.name == "Japanese Yen"
+    assert jpy.symbol == .Some("¥")
+
+    let bhd = from_code_ok("BHD")
+    assert bhd.minor_units == .Some(3u8)
+
+    let clf = from_code_ok("CLF")
+    assert clf.numeric == 990u16
+    assert clf.minor_units == .Some(4u8)
+    assert clf.symbol == .None
+
+    let xau = from_code_ok("XAU")
+    assert xau.numeric == 959u16
+    assert xau.minor_units == .None
+    assert xau.name == "Gold"
+    assert xau.symbol == .None
+
+    let xad = from_code_ok("XAD")
+    assert xad.numeric == 396u16
+    assert xad.name == "Arab Accounting Dinar"
+    assert xad.symbol == .None
+
+    let xxx = from_code_ok("XXX")
+    assert xxx.numeric == 999u16
+    assert xxx.minor_units == .None
+    assert xxx.name == "Unknown Currency"
+    assert xxx.symbol == .Some("¤")
+}
+
+test "from_code folds ASCII case and rejects malformed or unknown codes" {
+    assert from_code_ok("eur") == from_code_ok("EUR")
+    assert from_code_ok("uSd").code == "USD"
+    assert currency.from_code("").is_none()
+    assert currency.from_code("EU").is_none()
+    assert currency.from_code("EURO").is_none()
+    assert currency.from_code("E1R").is_none()
+    assert currency.from_code("€€€").is_none()
+    assert currency.from_code(" EUR").is_none()
+    assert currency.from_code("EUR ").is_none()
+    assert currency.from_code("ZWL").is_none()
+    assert currency.from_code("ABC").is_none()
+}
+
+test "from_numeric resolves ISO 4217 numeric codes" {
+    let assert .Some(eur) = currency.from_numeric(978u16)
+    assert eur.code == "EUR"
+    let assert .Some(usd) = currency.from_numeric(840u16)
+    assert usd.code == "USD"
+    let assert .Some(all) = currency.from_numeric(8u16)
+    assert all.code == "ALL"
+    let assert .Some(xad) = currency.from_numeric(396u16)
+    assert xad.code == "XAD"
+    let assert .Some(xxx) = currency.from_numeric(999u16)
+    assert xxx.code == "XXX"
+    assert currency.from_numeric(0u16).is_none()
+    assert currency.from_numeric(1u16).is_none()
+    assert currency.from_numeric(1000u16).is_none()
+}
+
+test "countries lists every territory using a currency in sorted order" {
+    let eur = currency.countries("EUR")
+    assert eur.len() == 40u64
+    assert eur[0] == "AD"
+    assert eur.contains("ES")
+    assert eur.contains("DE")
+    assert eur.contains("FR")
+    assert eur.contains("IE")
+    assert eur.contains("PT")
+    assert eur.contains("EU")
+    assert eur.contains("XK")
+    for i in 1u64..eur.len() {
+        assert eur[i - 1u64] < eur[i]
+    }
+
+    let usd = currency.countries("usd")
+    assert usd.len() == 21u64
+    assert usd.contains("US")
+    assert usd.contains("EC")
+    assert usd.contains("SV")
+    assert usd.contains("PA")
+    assert usd.contains("ZW")
+    assert usd.contains("HT")
+
+    assert region_codes(currency.countries("GBP")) == "GB,GG,GS,IM,JE,TA"
+    assert region_codes(currency.countries("ZAR")) == "LS,NA,ZA"
+    assert region_codes(currency.countries("LSL")) == "LS"
+    assert region_codes(currency.countries("JPY")) == "JP"
+    assert region_codes(currency.countries("XAF")) == "CF,CG,CM,GA,GQ,TD"
+    assert region_codes(currency.countries("XCD")) == "AG,AI,DM,GD,KN,LC,MS,VC"
+    assert region_codes(currency.countries("XOF")) == "BF,BJ,CI,GW,ML,NE,SN,TG"
+    assert currency.countries("XAU").is_empty()
+    assert currency.countries("ABC").is_empty()
+}
+
+test "all returns every currency sorted and consistent with the lookup functions" {
+    let currencies = currency.all()
+    assert currencies.len() == 178u64
+    for i in 0u64..currencies.len() {
+        let cur = currencies[i]
+        assert from_code_ok(cur.code) == cur
+        let assert .Some(by_numeric) = currency.from_numeric(cur.numeric)
+        assert by_numeric == cur
+        if i > 0u64 {
+            assert currencies[i - 1u64].code < cur.code
+        }
+        for territory in currency.countries(cur.code) {
+            let all = currency.all_from_country(territory)
+            assert all.contains(cur)
+            assert from_country_ok(territory) == all[0]
+        }
+    }
+}
+
+@budget(max_heap_allocs: 0)
+priv fn zero_alloc_lookups() -> u16 {
+    let country: u16 = match currency.from_country("AE") {
+        .Some(cur) => cur.numeric,
+        .None => 0u16,
+    }
+    let code: u16 = match currency.from_code("USD") {
+        .Some(cur) => cur.numeric,
+        .None => 0u16,
+    }
+    let numeric: u16 = match currency.from_numeric(978u16) {
+        .Some(cur) => cur.numeric,
+        .None => 0u16,
+    }
+    country + code + numeric
+}
+
+test "lookups allocate nothing" {
+    assert zero_alloc_lookups() == 784u16 + 840u16 + 978u16
+}

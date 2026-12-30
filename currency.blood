@@ -1,0 +1,158 @@
+/// ISO 4217 currencies and territory-to-currency lookup.
+///
+/// Lookups are pure, ASCII case-insensitive on the input codes, and return metadata copied from
+/// static tables (English names and symbols from Unicode CLDR 48, numeric codes and minor units
+/// from the ISO 4217 currency lists).
+namespace currency
+
+/// An ISO 4217 currency in circulation.
+///
+/// `code` is the uppercase three-letter alphabetic code (`"EUR"`), `numeric` is the ISO 4217
+/// numeric code (`978u16`), `minor_units` is the number of digits after the decimal separator
+/// (`.None` for funds and metals where ISO 4217 says N.A., such as `XAU`), `name` is the English
+/// display name, and `symbol` is the CLDR English symbol (`.None` when CLDR defines no distinct
+/// symbol).
+@derive(Eq, Hash, Show)
+pub struct Currency {
+    pub code: str
+    pub numeric: u16
+    pub minor_units: Option<u8>
+    pub name: str
+    pub symbol: Option<str>
+}
+
+/// Looks up the primary currency for a territory code (ISO 3166-1 alpha-2 or CLDR region code,
+/// ASCII case-insensitive, exactly two ASCII letters).
+///
+/// Seven territories use more than one legal-tender currency (`BT`, `HT`, `LS`, `NA`, `PA`, `PS`,
+/// `ZW`); this returns the national currency (`BTN`, `HTG`, `LSL`, `NAD`, `PAB`, `ILS`, `ZWG`) and
+/// [[all_from_country]] returns every tender. Returns `.None` for unknown codes and for
+/// territories without a currency (such as `AQ`).
+pub fn from_country(country: str) -> Option<Currency> {
+    match find_region(country) {
+        .Some(index) => from_code(REGIONS[index].code),
+        .None => .None,
+    }
+}
+
+/// Returns every legal-tender currency for a territory code, primary first followed by any
+/// additional tender currencies. Returns an empty vector for unknown codes and for territories
+/// without a currency (such as `AQ`).
+pub fn all_from_country(country: str) -> Vec<Currency> {
+    let out: Vec<Currency> = []
+    let index: u64 = find_region(country) ?? return out
+    let .Some(primary) = find_code(REGIONS[index].code) else { return out }
+    out.push(currency_at(primary))
+    let territory: str = REGIONS[index].territory
+    for row in SECONDARY_REGIONS {
+        if row.territory == territory {
+            let .Some(extra) = find_code(row.code) else { continue }
+            out.push(currency_at(extra))
+        }
+    }
+    out
+}
+
+/// Looks up a currency by its ISO 4217 alphabetic code (ASCII case-insensitive, exactly three
+/// ASCII letters). Returns `.None` when the code is not a current ISO 4217 currency.
+pub fn from_code(code: str) -> Option<Currency> {
+    match find_code(code) {
+        .Some(index) => .Some(currency_at(index)),
+        .None => .None,
+    }
+}
+
+/// Looks up a currency by its ISO 4217 numeric code. Returns `.None` when no current currency has
+/// that numeric code.
+pub fn from_numeric(numeric: u16) -> Option<Currency> {
+    for i in 0..CURRENCIES.len() {
+        if CURRENCIES[i].numeric == numeric {
+            return .Some(currency_at(i))
+        }
+    }
+    .None
+}
+
+/// Returns the sorted territory codes that use `code` as a primary or additional legal-tender
+/// currency. Returns an empty vector for an unknown currency code or a non-territorial code (such
+/// as `XAU`).
+pub fn countries(code: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let .Some(index) = find_code(code) else { return out }
+    let canonical: str = CURRENCIES[index].code.clone()
+    for row in REGIONS {
+        if row.code == canonical {
+            out.push(row.territory.clone())
+        }
+    }
+    for row in SECONDARY_REGIONS {
+        if row.code == canonical {
+            out.push(row.territory.clone())
+        }
+    }
+    out.sort()
+    out
+}
+
+/// Returns every current ISO 4217 currency, sorted by alphabetic code.
+pub fn all() -> Vec<Currency> {
+    let out: Vec<Currency> = []
+    for i in 0..CURRENCIES.len() {
+        out.push(currency_at(i))
+    }
+    out
+}
+
+priv fn currency_at(index: u64) -> Currency {
+    Currency {
+        code: CURRENCIES[index].code.clone(),
+        numeric: CURRENCIES[index].numeric,
+        minor_units: CURRENCIES[index].minor_units,
+        name: CURRENCIES[index].name.clone(),
+        symbol: CURRENCIES[index].symbol.clone(),
+    }
+}
+
+priv fn find_code(code: str) -> Option<u64> {
+    let raw: [u8] = code
+    if raw.len() != 3u64 { return .None }
+    let key: [u8; 3] = [0; 3]
+    for i in 0..3u64 {
+        let b: u8 = raw[i]
+        if b >= 128u8 { return .None }
+        key[i] = std.text.ascii_upper(b)
+    }
+    let lo: u64 = 0
+    let hi: u64 = CURRENCIES.len()
+    while lo < hi {
+        let mid: u64 = lo + (hi - lo) / 2u64
+        match std.bytes.cmp(key[0..3], CURRENCIES[mid].code) {
+            .Less => { hi = mid },
+            .Greater => { lo = mid + 1u64 },
+            .Equal => return .Some(mid),
+        }
+    }
+    .None
+}
+
+priv fn find_region(country: str) -> Option<u64> {
+    let raw: [u8] = country
+    if raw.len() != 2u64 { return .None }
+    let key: [u8; 2] = [0; 2]
+    for i in 0..2u64 {
+        let b: u8 = raw[i]
+        if b >= 128u8 { return .None }
+        key[i] = std.text.ascii_upper(b)
+    }
+    let lo: u64 = 0
+    let hi: u64 = REGIONS.len()
+    while lo < hi {
+        let mid: u64 = lo + (hi - lo) / 2u64
+        match std.bytes.cmp(key[0..2], REGIONS[mid].territory) {
+            .Less => { hi = mid },
+            .Greater => { lo = mid + 1u64 },
+            .Equal => return .Some(mid),
+        }
+    }
+    .None
+}

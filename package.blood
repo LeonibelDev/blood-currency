@@ -1,0 +1,8 @@
+/// `currency`: ISO 4217 currency metadata and country/territory-to-currency lookup.
+/// Pure Blood (`caps: []`), zero FFI, zero `unsafe`.
+Package {
+    name: "currency"
+    version: "0.1.0"
+    src: "."
+    caps: []
+}
