@@ -1,7 +1,7 @@
 /// ISO 4217 currencies and territory-to-currency lookup.
 ///
 /// Lookups are pure, ASCII case-insensitive on the input codes, and return metadata copied from
-/// static tables (English names and symbols from Unicode CLDR 48, numeric codes and minor units
+/// static tables (English names and symbols from Unicode CLDR 49, numeric codes and minor units
 /// from the ISO 4217 currency lists).
 namespace currency
 
