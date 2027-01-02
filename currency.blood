@@ -5,7 +5,7 @@
 /// from the ISO 4217 currency lists).
 namespace currency
 
-/// An ISO 4217 currency in circulation.
+/// An ISO 4217 currency record.
 ///
 /// `code` is the uppercase three-letter alphabetic code (`"EUR"`), `numeric` is the ISO 4217
 /// numeric code (`978u16`), `minor_units` is the number of digits after the decimal separator
