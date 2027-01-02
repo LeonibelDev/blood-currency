@@ -335,7 +335,7 @@ Official Blood resources:
 ## License and notices
 
 - Package code and table layout: **MIT**, see [LICENSE](LICENSE).
-- Unicode CLDR 49 data: Copyright © 1991–2026 Unicode, Inc.; **Unicode License V3**, full text in [UNICODE-LICENSE.txt](UNICODE-LICENSE.txt).
+- Unicode CLDR 49 data: Copyright © 1991–2027 Unicode, Inc.; **Unicode License V3**, full text in [UNICODE-LICENSE.txt](UNICODE-LICENSE.txt).
 - ISO 4217 currency lists: published by SIX Group as the ISO 4217 maintenance agency. Numeric codes and minor units are factual data; the cross-check source is [datasets/currency-codes](https://github.com/datasets/currency-codes).
 
 This is community documentation for the `currency` package, not an official Blood publication.
